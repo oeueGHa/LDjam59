@@ -20,10 +20,9 @@
 
 ### Особенности
 
-- Поезд с головой и прицепными вагонами (базовые, порождение/мать, башни)
-- Рабочие собирают ресурсы (`coal`, `catnip`) и несут их на поезд
-- Бойцы атакуют врагов, при смерти могут призвать командос
-- Волны врагов (шахиды, пушка шахида, элитные враги)
+- Поезд с головой и прицепными вагонами
+- Рабочие собирают ресурсы и несут их на поезд
+- Волны врагов
 - Управление движением поезда (вперёд / стоп / назад)
 - Камера с панорамой и зумом
 - Интерфейс с ресурсами, магазином вагонов и призывом юнитов
@@ -73,10 +72,9 @@ Game made for Ludum Dare 59. Manage a train, hire workers and brawlers, gather r
 
 ### Features
 
-- Train with head wagon and attachable wagons (basic, spawner/mother, turret)
-- Workers gather resources (`coal`, `catnip`) and deliver them to the train
-- Brawlers attack enemies and may spawn commandos on death
-- Enemy waves (shahid suicide bombers, shahid canon/slingshot, elite units)
+- Train with head wagon and attachable wagons
+- Workers gather resources and deliver them to the train
+- Enemy waves
 - Train movement control (forward / stop / reverse)
 - Camera pan and zoom
 - UI with resources, wagon shop and unit summon buttons
