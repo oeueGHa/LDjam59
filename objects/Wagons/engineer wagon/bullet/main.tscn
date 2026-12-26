@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ba662py5jyiq6"]
+
+[sub_resource type="GDScript" id="GDScript_78bqp"]
+script/source = "extends StaticBody2D
+## enums
+## consts
+## exports
+## public vars
+var target: Node2D
+## private vars
+@export var _speed := 100.
+var _timer: Timer
+## onready vars
+# \"obj_\" for node references;
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	_timer = Timer.new()
+	_timer.wait_time = 1.35
+	_timer.timeout.connect(Callable(self, \"_on_timeout\"))
+	call_deferred(\"add_child\", _timer)
+	_timer.autostart = true
+
+func _physics_process(delta: float) -> void:
+	var dir: Vector2
+	if is_instance_valid(target):
+		dir = (target.global_position - global_position).normalized()
+		var _coll = move_and_collide(dir * delta * _speed)
+	else: visible = false
+##### PUBLIC METHODS #####
+##### PRIVATE METHODS #####
+func _on_timeout() -> void:
+	queue_free()
+"
+
+[sub_resource type="Gradient" id="Gradient_78bqp"]
+offsets = PackedFloat32Array(0, 0.9876543, 1)
+colors = PackedColorArray(1, 0, 0, 1, 0.3372549, 0, 0, 0.69803923, 0.30876935, 0.30876938, 0.30876935, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_srkjf"]
+gradient = SubResource("Gradient_78bqp")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.4)
+metadata/_snap_enabled = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_78bqp"]
+radius = 2.0
+
+[node name="Bullet" type="StaticBody2D" unique_id=1376677938]
+collision_layer = 32
+collision_mask = 2
+script = SubResource("GDScript_78bqp")
+metadata/Bullet = &""
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1118941180]
+texture_filter = 1
+scale = Vector2(0.3, 0.3)
+texture = SubResource("GradientTexture2D_srkjf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=394374536]
+shape = SubResource("CircleShape2D_78bqp")

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bam1xwss8xck1"]
+
+[ext_resource type="Texture2D" uid="uid://cv1v6a4cchuf8" path="res://assets/end screen.png" id="1_o50fr"]
+[ext_resource type="Texture2D" uid="uid://ckly4ojruu4w5" path="res://assets/ui/retry.png" id="2_51bm3"]
+[ext_resource type="Texture2D" uid="uid://2qthe4n7hx8j" path="res://assets/ui/retry_pressed.png" id="3_e6yhw"]
+[ext_resource type="Texture2D" uid="uid://b1po6j46bamdx" path="res://assets/ui/retry_hovered.png" id="4_aysy2"]
+[ext_resource type="FontFile" uid="uid://c3bkcvbgxtg6k" path="res://assets/HemkoepItemLCD-Regular.otf" id="5_e6yhw"]
+
+[sub_resource type="GDScript" id="GDScript_51bm3"]
+script/source = "extends Control
+## enums
+## consts
+## exports
+## public vars
+## private vars
+## onready vars
+# \"obj_\" for node references;
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	$Label.text = \"Your_score: \" + str(int(Globals.time)*10)
+##### PUBLIC METHODS #####
+##### PRIVATE METHODS #####
+func _on_texture_button_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://baza.tscn\")
+
+
+func _format_time() -> String:
+	@warning_ignore(\"integer_division\")
+	var minutes := Globals.time / 60
+	var seconds := fmod(Globals.time, 60)
+	@warning_ignore(\"unused_variable\")
+	var milliseconds := fmod(Globals.time, 1) * 100
+	return \"%02d:%02d\" % [minutes, seconds]
+"
+
+[node name="EndScreen" type="Control" unique_id=540695183]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_51bm3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=548040715]
+layout_mode = 0
+offset_left = -82.0
+offset_top = -1.0
+offset_right = 1198.0
+offset_bottom = 719.0
+texture = ExtResource("1_o50fr")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=2009459022]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 257.0
+offset_right = 879.0
+offset_bottom = 835.0
+texture_normal = ExtResource("2_51bm3")
+texture_pressed = ExtResource("3_e6yhw")
+texture_hover = ExtResource("4_aysy2")
+
+[node name="Label" type="Label" parent="." unique_id=1362307999]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 204.0
+offset_right = 904.0
+offset_bottom = 256.0
+theme_override_fonts/font = ExtResource("5_e6yhw")
+theme_override_font_sizes/font_size = 32
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

@@ -1,0 +1,1255 @@
+[gd_scene format=4 uid="uid://cwtwy7f5m7igi"]
+
+[ext_resource type="Script" uid="uid://owp63mbyur4p" path="res://baza.gd" id="1_eg1gw"]
+[ext_resource type="Texture2D" uid="uid://bv5dd1vmugqau" path="res://assets/Tileset1.png" id="2_aj4db"]
+[ext_resource type="Shader" uid="uid://dxir6x2664f1x" path="res://darkness.gdshader" id="3_7ant7"]
+[ext_resource type="Texture2D" uid="uid://ds5v1ppo660x3" path="res://assets/rails7.png" id="3_p7cft"]
+[ext_resource type="Texture2D" uid="uid://b5mkwpt6yvc61" path="res://assets/mystical_hex.png" id="4_rfb1g"]
+[ext_resource type="PackedScene" uid="uid://cuyg6fe7gxry7" path="res://objects/Wagons/wagon/main.tscn" id="5_cl8jh"]
+[ext_resource type="Texture2D" uid="uid://8xldt7yn7di5" path="res://assets/ui/buy_train_button_normal.png" id="5_y3tob"]
+[ext_resource type="Texture2D" uid="uid://c6juuput8aw2j" path="res://assets/ui/buy_train_button_pressed.png" id="5_ykpyq"]
+[ext_resource type="Texture2D" uid="uid://g7vlyq5kdsg5" path="res://assets/ui/units_window_noBG.png" id="7_y3tob"]
+[ext_resource type="Texture2D" uid="uid://hiyielqighse" path="res://assets/icons/engineer_kitten.png" id="8_i06er"]
+[ext_resource type="Texture2D" uid="uid://yt1at6mto713" path="res://assets/icons/basic_kitten.png" id="8_panlr"]
+[ext_resource type="Texture2D" uid="uid://cqx8e8gfshd12" path="res://assets/icons/bacis_kitten_pressed.png" id="9_gpftq"]
+[ext_resource type="Texture2D" uid="uid://d0tg8lk34epn" path="res://assets/icons/fat_mama_cat.png" id="9_ls0c5"]
+[ext_resource type="Texture2D" uid="uid://c5fi6tgu3jek2" path="res://assets/icons/Basic_Unit_Hovered.png" id="10_gpftq"]
+[ext_resource type="Texture2D" uid="uid://lma5suppxgba" path="res://assets/icons/fat_mama_cat_pressed.png" id="12_6rqff"]
+[ext_resource type="Texture2D" uid="uid://df523gid54bqq" path="res://assets/icons/Spawner_Unit_Hovered.png" id="13_gpftq"]
+[ext_resource type="Texture2D" uid="uid://4ulc0o6dout6" path="res://assets/ui/small_window.png" id="14_ncd3k"]
+[ext_resource type="Texture2D" uid="uid://d0u6kgwm4ob8f" path="res://assets/icons/engineer_kitten_pressed.png" id="15_gpftq"]
+[ext_resource type="Texture2D" uid="uid://cwt4lpbsko50b" path="res://assets/icons/Turret_Unit_Hovered.png" id="16_gpftq"]
+[ext_resource type="Texture2D" uid="uid://2vmoj7qxoypy" path="res://assets/icons/worker_icon.png" id="17_ipfi7"]
+[ext_resource type="Texture2D" uid="uid://it1gq4mfivwb" path="res://assets/icons/worker_icon_pressed.png" id="18_aas1x"]
+[ext_resource type="Texture2D" uid="uid://cbwpo1r57jku0" path="res://assets/icons/worker_icon_hovered.png" id="19_ncd3k"]
+[ext_resource type="Texture2D" uid="uid://chiy0mtxi3xra" path="res://assets/icons/brawler_icon.png" id="20_5ka73"]
+[ext_resource type="FontFile" uid="uid://c3bkcvbgxtg6k" path="res://assets/HemkoepItemLCD-Regular.otf" id="20_aas1x"]
+[ext_resource type="Texture2D" uid="uid://bm1e4aqts5boy" path="res://assets/icons/brawler_icon_pressed.png" id="21_rfb1g"]
+[ext_resource type="Texture2D" uid="uid://ttmry2hj6uip" path="res://assets/icons/brawler_icon_hovered.png" id="22_hl2tr"]
+[ext_resource type="Texture2D" uid="uid://cud274cp6leq8" path="res://assets/ui/coal_button_normal.png" id="26_u8nx2"]
+[ext_resource type="Texture2D" uid="uid://c18b8oq2yq05j" path="res://assets/ui/coal_button_pressed.png" id="27_0xxfq"]
+[ext_resource type="Texture2D" uid="uid://drge2e5cfrqv0" path="res://objects/Units/worker/WorkerSpriteSheet.png" id="28_5ka73"]
+[ext_resource type="Texture2D" uid="uid://c0475canvua84" path="res://assets/ui/catnip_button_normal.png" id="28_py14k"]
+[ext_resource type="Texture2D" uid="uid://bxkuwunppng1k" path="res://objects/Units/brawler/BrawlerSpriteSheet.png" id="29_rfb1g"]
+[ext_resource type="Texture2D" uid="uid://bqxvni1ih5g3" path="res://assets/ui/catnip_button_pressed.png" id="29_u4x54"]
+[ext_resource type="Texture2D" uid="uid://dlt3wwxaail01" path="res://assets/ui/coal_icon.png" id="30_py14k"]
+[ext_resource type="Texture2D" uid="uid://chfypxwm0yw35" path="res://assets/ui/catnip_icon.png" id="31_u4x54"]
+[ext_resource type="PackedScene" uid="uid://ur8l64wdtw7o" path="res://objects/Wagons/head wagon/wagon_head.tscn" id="32_py14k"]
+[ext_resource type="AudioStream" uid="uid://dv5ynrqixdxcd" path="res://assets/sounds/refuse.wav" id="32_u4x54"]
+[ext_resource type="Texture2D" uid="uid://cbsgodhmxdo12" path="res://assets/ui/sign_normal.png" id="33_k3cj7"]
+[ext_resource type="Texture2D" uid="uid://b60wrc2l8sv7v" path="res://assets/ui/sign_pressed.png" id="34_t0plt"]
+[ext_resource type="Texture2D" uid="uid://dvkx0yp3i4e4x" path="res://assets/ui/bellhandle_normal.png" id="35_ft2yw"]
+[ext_resource type="Texture2D" uid="uid://b3itpgw5wniqo" path="res://assets/ui/bellhandle_touched.png" id="36_3g7h2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ant7"]
+shader = ExtResource("3_7ant7")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p7cft"]
+texture = ExtResource("2_aj4db")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hl2tr"]
+texture = ExtResource("4_rfb1g")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_p7cft"]
+tile_shape = 3
+tile_layout = 5
+tile_size = Vector2i(32, 20)
+sources/0 = SubResource("TileSetAtlasSource_p7cft")
+sources/2 = SubResource("TileSetAtlasSource_hl2tr")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ant7"]
+texture = ExtResource("2_aj4db")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_n7pon"]
+tile_shape = 3
+tile_layout = 5
+tile_size = Vector2i(32, 20)
+sources/6 = SubResource("TileSetAtlasSource_7ant7")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xbevc"]
+texture = ExtResource("3_p7cft")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_cl8jh"]
+tile_shape = 3
+tile_layout = 5
+tile_size = Vector2i(34, 12)
+sources/21 = SubResource("TileSetAtlasSource_xbevc")
+
+[sub_resource type="GDScript" id="GDScript_xbevc"]
+script/source = "extends Camera2D
+## signals
+## enums
+## consts
+const CAMERA_PAN_MARGIN := 5.0
+const CAM_ZOOM_SPEED := 3.5
+const CAM_ZOOM_RANGE := Vector2(1.5, 5.) # range
+const CAM_MOVE_SPEED_RANGE := Vector2(150., 350.)
+const CAM_OFFSET_RANGE_X := Vector2(-50, 50)
+const CAM_OFFSET_RANGE_Y := Vector2(-50, 50)
+## exports
+## public vars
+## private vars
+var _cam_movement_velocity := Vector2.ZERO
+var _cam_zoom_velocity := 0.0
+var _mouse_inside := true
+## onready vars
+# \"obj_\" for node references;
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	get_window().mouse_entered.connect(Callable(self, \"_on_mouse_entered\"))
+	get_window().mouse_exited.connect(Callable(self, \"_on_mouse_exited\"))
+
+
+func _physics_process(delta: float) -> void:
+	_player_input_cam_move(delta)
+	#_cam_pan(delta)
+	#_cam_zoom(delta)
+	_apply_movement_velocity()
+	#_apply_zoom_velocity()
+##### PUBLIC METHODS #####
+##### PRIVATE METHODS #####
+func _cam_pan(delta: float) -> void:
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	if _mouse_inside:
+		if mouse_pos.x < CAMERA_PAN_MARGIN: _cam_movement_velocity.x = -1 * delta
+		if mouse_pos.y < CAMERA_PAN_MARGIN: _cam_movement_velocity.y = -1 * delta
+		if mouse_pos.x > viewport_size.x - CAMERA_PAN_MARGIN:  _cam_movement_velocity.x = 1 * delta
+		if mouse_pos.y > viewport_size.y - CAMERA_PAN_MARGIN:  _cam_movement_velocity.y = 1 * delta
+
+
+func _player_input_cam_move(delta: float) -> void:
+	var dir := Vector2.ZERO
+	if Input.is_action_pressed(&\"UP\"): dir.y = -1
+	if Input.is_action_pressed(&\"DOWN\"): dir.y = 1
+	if Input.is_action_pressed(&\"LEFT\"): dir.x = -1
+	if Input.is_action_pressed(&\"RIGHT\"): dir.x = 1
+	_cam_movement_velocity.y = dir.y * delta
+	_cam_movement_velocity.x = dir.x * delta
+
+
+func _cam_zoom(delta: float) -> void:
+	var dir := 0.0
+	if Input.is_action_pressed(&\"ZOOM_IN\") or Input.is_action_just_released(&\"ZOOM_IN\"): dir = 1
+	if Input.is_action_pressed(&\"ZOOM_OUT\") or Input.is_action_just_released(&\"ZOOM_OUT\"): dir = -1
+	_cam_zoom_velocity += CAM_ZOOM_SPEED * delta * dir
+
+
+func _apply_movement_velocity() -> void:
+	if _cam_movement_velocity != Vector2.ZERO:
+		var offset_speed := remap(zoom.y, CAM_ZOOM_RANGE.y, CAM_ZOOM_RANGE.x,
+			CAM_MOVE_SPEED_RANGE.x, CAM_MOVE_SPEED_RANGE.y)
+		position += _cam_movement_velocity * offset_speed
+		var zoom_factor = zoom.x  # Assuming uniform zoom (x and y are same)
+		position.x = clamp(position.x, CAM_OFFSET_RANGE_X.x*zoom_factor, CAM_OFFSET_RANGE_X.y*zoom_factor)
+		position.y = clamp(position.y, CAM_OFFSET_RANGE_Y.x*zoom_factor, CAM_OFFSET_RANGE_Y.y*zoom_factor)
+		_cam_movement_velocity = Vector2.ZERO
+
+
+func _apply_zoom_velocity() -> void:
+	if _cam_zoom_velocity != 0:
+		var calc_zoom := Vector2(zoom.x + _cam_zoom_velocity, zoom.y + _cam_zoom_velocity)
+		if (calc_zoom.x > CAM_ZOOM_RANGE.x and
+		calc_zoom.y < CAM_ZOOM_RANGE.y):
+			zoom = calc_zoom
+	_cam_zoom_velocity = 0
+
+
+func _on_mouse_entered() -> void:
+	_mouse_inside = true
+
+
+func _on_mouse_exited() -> void:
+	_mouse_inside = false
+"
+
+[sub_resource type="GDScript" id="GDScript_panlr"]
+script/source = "extends Control
+## enums
+## consts
+## exports
+## public vars
+## private vars
+## onready vars
+@onready var unit_shop_texture: TextureRect = $UnitShopTexture
+@onready var unit_type_choice: TextureRect = $UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/UnitTypeChoice
+@onready var blackout_rect: ColorRect = $UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/UnitTypeChoice/BlackoutRect
+
+@onready var coal_button: TextureButton = $ResChoice/HBoxContainer/CoalButton
+@onready var catnip_button: TextureButton = $ResChoice/HBoxContainer/CatnipButton
+@onready var coal_label: RichTextLabel = $PanelContainer/VBoxContainer/CoalRect/CoalLabel
+@onready var catnip_label: RichTextLabel = $PanelContainer/VBoxContainer/CatnipRect/CatnipLabel
+# \"obj_\" for node references;
+##### BUILT-IN OVERRIDE METHODS #####
+func _physics_process(_delta: float) -> void:
+	$WorkerSummon/WorkerLabel.text = \"x\" + str(Globals.workers_count)
+	$BrawlerSummon/BrawlerLabel.text = \"x\" + str(Globals.brawlers_count)
+	
+	coal_label.text = \"x\" + str(int(Globals.res_dict[\"coal\"]))
+	catnip_label.text = \"x\" + str(int(Globals.res_dict[\"catnip\"]))
+##### PUBLIC METHODS #####
+##### PRIVATE METHODS #####
+
+
+func _on_unit_shop_button_pressed() -> void:
+	if unit_shop_texture.visible == true:
+		unit_shop_texture.visible = false
+	else: unit_shop_texture.visible = true
+	
+
+###---------WAGON UNITS---------###
+func _on_basic_unit_button_pressed() -> void:
+	if Globals.res_dict[\"coal\"] >= Globals.wagon_units_prices[\"basic\"][\"coal\"] and\\
+		Globals.res_dict[\"catnip\"] >= Globals.wagon_units_prices[\"basic\"][\"catnip\"]:
+			Globals.res_dict[\"coal\"] -= Globals.wagon_units_prices[\"basic\"][\"coal\"]
+			Globals.res_dict[\"catnip\"] -= Globals.wagon_units_prices[\"basic\"][\"catnip\"]
+			Globals.baza.create_basic_wagon.emit()
+	else:
+		if not $Refuse.playing:
+			$Refuse.play()
+	unit_shop_texture.visible = false
+func _on_spawner_unit_button_pressed() -> void:
+	if Globals.res_dict[\"coal\"] >= Globals.wagon_units_prices[\"spawner\"][\"coal\"] and\\
+		Globals.res_dict[\"catnip\"] >= Globals.wagon_units_prices[\"spawner\"][\"catnip\"]:
+			Globals.res_dict[\"coal\"] -= Globals.wagon_units_prices[\"spawner\"][\"coal\"]
+			Globals.res_dict[\"catnip\"] -= Globals.wagon_units_prices[\"spawner\"][\"catnip\"]
+			unit_type_choice.visible = true
+			blackout_rect.visible = true
+	else:
+		if not $Refuse.playing:
+			$Refuse.play()
+func _on_turret_unit_button_pressed() -> void:
+	if Globals.res_dict[\"coal\"] >= Globals.wagon_units_prices[\"turret\"][\"coal\"] and\\
+		Globals.res_dict[\"catnip\"] >= Globals.wagon_units_prices[\"turret\"][\"catnip\"]:
+			Globals.res_dict[\"coal\"] -= Globals.wagon_units_prices[\"turret\"][\"coal\"]
+			Globals.res_dict[\"catnip\"] -= Globals.wagon_units_prices[\"turret\"][\"catnip\"]
+			Globals.baza.create_turret_wagon.emit()
+	else:
+		if not $Refuse.playing:
+			$Refuse.play()
+	unit_shop_texture.visible = false
+
+###---------WALKING UNITS---------###
+func _on_worker_spawner_choice_pressed() -> void:
+	Globals.baza.mother_type = \"workers\"
+	blackout_rect.visible = false
+	unit_type_choice.visible = false
+	Globals.baza.create_mother_wagon.emit()
+	unit_shop_texture.visible = false
+func _on_brawler_spawn_choice_pressed() -> void:
+	Globals.baza.mother_type = \"brawlers\"
+	blackout_rect.visible = false
+	unit_type_choice.visible = false
+	Globals.baza.create_mother_wagon.emit()
+	unit_shop_texture.visible = false
+
+
+func _on_worker_summon_pressed() -> void:
+	if Globals.workers_count > 0: Globals.baza.worker_spawn.emit()
+func _on_brawler_summon_pressed() -> void:
+	if Globals.brawlers_count > 0: Globals.baza.brawler_spawn.emit()
+
+
+
+
+
+func _on_coal_button_pressed() -> void:
+	Globals.cur_res_type = \"coal\"
+	catnip_button.button_pressed = false
+
+
+func _on_catnip_button_pressed() -> void:
+	Globals.cur_res_type = \"catnip\"
+	coal_button.button_pressed = false
+
+
+func _on_sign_button_pressed() -> void:
+	if Globals.train_move == 1:
+		Globals.train_move = 0
+		return
+	if Globals.train_move == 0:
+		Globals.train_move = -1
+
+
+func _on_horn_button_pressed() -> void:
+	if Globals.train_move == 0:
+		Globals.train_move = 1
+	elif Globals.train_move == -1:
+		Globals.train_move = 0
+	if not $\"../../RollingStock/WagonHead/meow_meow\".playing:
+		$\"../../RollingStock/WagonHead/meow_meow\".play()
+	if not $\"../../RollingStock/WagonHead/train_horn\".playing:
+		$\"../../RollingStock/WagonHead/train_horn\".play()
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8nx2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wpyee"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="GDScript" id="GDScript_ft2yw"]
+script/source = "extends Label
+
+
+#var time: float #time in secs
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	#time += delta
+	text = _format_time()
+	
+
+
+func _format_time() -> String:
+	@warning_ignore(\"integer_division\")
+	var minutes := Globals.time / 60
+	var seconds := fmod(Globals.time, 60)
+	@warning_ignore(\"unused_variable\")
+	var milliseconds := fmod(Globals.time, 1) * 100
+	return \"%02d:%02d\" % [minutes, seconds]
+"
+
+[sub_resource type="Curve2D" id="Curve2D_5ka73"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 32, -127, 0, 0, 0, 0, 125, -125, 0, 0, 0, 0, 243, -62, 0, 0, 0, 0, 244, 38, 0, 0, 0, 0, 91, 119, 0, 0, 0, 0, -63, 118, 0, 0, 0, 0, -196, 46, 0, 0, 0, 0, -197, -54, 0, 0, 0, 0, -62, -124, 0, 0, 0, 0, 32, -127)
+}
+point_count = 10
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cl8jh"]
+size = Vector2(20, 1023)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbevc"]
+size = Vector2(20, 704)
+
+[sub_resource type="GDScript" id="GDScript_hl2tr"]
+script/source = "extends Node
+## signals
+## consts
+## exports
+@export var _wave_active := true
+@export var enemies_spawn_limits := {
+	\"shahid\": 3,
+	\"slingshot\": 0.5,
+	\"handofgod\": 0
+}
+@export var enemies_spawn_counters := {}
+## private vars
+var _spawn_spots_arr: Array
+
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	_spawn_spots_arr = get_children()
+	for enemy_type in enemies_spawn_limits.keys():
+		enemies_spawn_counters[enemy_type] = 0
+
+
+func _physics_process(_delta: float) -> void:
+	_check_wave_complete()
+
+
+##### PUBLIC METHODS #####
+func can_spawn(enemy_type: String) -> bool:
+	if not _wave_active: return false
+	# Здарова, кароче, прибамбупула ниже делает такие движения, что кол-во доступных к спавну
+	# юнитов округляется в меньшую сторону, что, в свою очередь, помогает лучше контролить эти
+	# спавнеры ебучие, сука, как же все через жопу работает 😠😡🤬
+	if floor(enemies_spawn_counters[enemy_type]) < floor(enemies_spawn_limits[enemy_type]):
+		return true
+	return false
+
+
+func request_spawn(enemy_type: String) -> bool:
+	if can_spawn(enemy_type):
+		enemies_spawn_counters[enemy_type] += 1
+		return true
+	return false
+
+
+##### PRIVATE METHODS #####
+func _check_wave_complete():
+	if not _wave_active:
+		return
+		
+	# Check if all enemy types have reached their limits
+	for spawn_spot in _spawn_spots_arr:
+		if \"ENEMY_DICT\" in spawn_spot:
+			for enemy_type:String in enemies_spawn_limits.keys():
+				if spawn_spot.ENEMY_DICT.has(enemy_type):
+					if floor(enemies_spawn_counters[enemy_type]) < floor(enemies_spawn_limits[enemy_type]):
+						return
+	
+	_start_wave_transition()
+
+
+func _start_wave_transition():
+	_wave_active = false
+	var secs := 12.0
+	#print(\"Wave complete! Next wave in \", str(secs), \" seconds...\")
+	
+	await get_tree().create_timer(secs).timeout
+	
+	# Increase limits
+	for enemy_type in enemies_spawn_limits.keys():
+		if enemy_type == \"handofgod\":
+			enemies_spawn_limits[enemy_type] -= 0.8 #to decrease spawn of elite enemy
+		if enemy_type == \"slingshot\":
+			enemies_spawn_limits[enemy_type] -= 0.8
+		if enemy_type == \"shahid\":
+			enemies_spawn_limits[enemy_type] -= 0.75
+		enemies_spawn_limits[enemy_type] += 1
+		
+	# Reset counters
+	for enemy_type in enemies_spawn_counters.keys():
+		enemies_spawn_counters[enemy_type] = 0
+	_wave_active = true
+	#print(\"New wave started! Limits: \", enemies_spawn_limits)
+"
+
+[sub_resource type="GDScript" id="GDScript_rfb1g"]
+script/source = "extends Node2D
+## signals
+signal spawn_requested(enemy_type: String)
+## consts
+const ENEMY_DICT := {
+	\"shahid\": preload(\"uid://de1yhhph76fv7\")
+}
+## exports
+@export var spawn_delay := 1.0  # Make cooldown configurable
+## public vars
+## private vars
+var _spawn_timer := 0.0
+
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	spawn_requested.connect(_on_spawn_requested)
+
+func _physics_process(delta: float) -> void:
+	# Update cooldown timer
+	if _spawn_timer > 0:
+		_spawn_timer -= delta
+	
+	# Only request spawn when timer is ready
+	for enemy_type in ENEMY_DICT:
+		if _spawn_timer <= 0 and get_parent().request_spawn(enemy_type):
+			_spawn_timer = spawn_delay
+			spawn_requested.emit(enemy_type)
+
+##### PUBLIC METHODS #####
+func enemy_spawn(enemy_type: String) -> void:
+	var enemy = ENEMY_DICT[enemy_type].instantiate()
+	Globals.baza.call_deferred(\"add_child\", enemy)
+	enemy.global_position = global_position + Vector2(randf_range(5.0, 10.0), randf_range(5.0, 10.0))
+
+##### PRIVATE METHODS #####
+func _on_spawn_requested(enemy_type: String) -> void:
+	enemy_spawn(enemy_type)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rfb1g"]
+radius = 88.0
+
+[sub_resource type="GDScript" id="GDScript_eu4vn"]
+script/source = "extends Node2D
+## signals
+signal spawn_requested(enemy_type: String)
+## consts
+const ENEMY_DICT := {
+	\"shahid\": preload(\"uid://de1yhhph76fv7\"),
+	\"slingshot\": preload(\"res://objects/Enemies/shahid canon/main.tscn\")
+}
+## exports
+@export var spawn_delay := 1.0  # Make cooldown configurable
+## public vars
+## private vars
+var _spawn_timer := 0.0
+
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	spawn_requested.connect(_on_spawn_requested)
+
+func _physics_process(delta: float) -> void:
+	# Update cooldown timer
+	if _spawn_timer > 0:
+		_spawn_timer -= delta
+	
+	# Only request spawn when timer is ready
+	for enemy_type in ENEMY_DICT:
+		if _spawn_timer <= 0 and get_parent().request_spawn(enemy_type):
+			_spawn_timer = spawn_delay
+			spawn_requested.emit(enemy_type)
+
+##### PUBLIC METHODS #####
+func enemy_spawn(enemy_type: String) -> void:
+	var enemy = ENEMY_DICT[enemy_type].instantiate()
+	Globals.baza.call_deferred(\"add_child\", enemy)
+	enemy.global_position = global_position + Vector2(randf_range(5.0, 10.0), randf_range(5.0, 10.0))
+
+##### PRIVATE METHODS #####
+func _on_spawn_requested(enemy_type: String) -> void:
+	enemy_spawn(enemy_type)
+"
+
+[sub_resource type="GDScript" id="GDScript_47vc8"]
+script/source = "extends Node2D
+## signals
+signal spawn_requested(enemy_type: String)
+## consts
+const ENEMY_DICT := {
+	\"shahid\": preload(\"uid://de1yhhph76fv7\"),
+	\"slingshot\": preload(\"res://objects/Enemies/shahid canon/main.tscn\")
+}
+## exports
+@export var spawn_delay := 1.0  # Make cooldown configurable
+## public vars
+## private vars
+var _spawn_timer := 0.0
+
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	spawn_requested.connect(_on_spawn_requested)
+
+func _physics_process(delta: float) -> void:
+	# Update cooldown timer
+	if _spawn_timer > 0:
+		_spawn_timer -= delta
+	
+	# Only request spawn when timer is ready
+	for enemy_type in ENEMY_DICT:
+		if _spawn_timer <= 0 and get_parent().request_spawn(enemy_type):
+			_spawn_timer = spawn_delay
+			spawn_requested.emit(enemy_type)
+
+##### PUBLIC METHODS #####
+func enemy_spawn(enemy_type: String) -> void:
+	var enemy = ENEMY_DICT[enemy_type].instantiate()
+	Globals.baza.call_deferred(\"add_child\", enemy)
+	enemy.global_position = global_position + Vector2(randf_range(5.0, 10.0), randf_range(5.0, 10.0))
+
+##### PRIVATE METHODS #####
+func _on_spawn_requested(enemy_type: String) -> void:
+	enemy_spawn(enemy_type)
+"
+
+[sub_resource type="GDScript" id="GDScript_u8nx2"]
+script/source = "extends Node2D
+## signals
+signal spawn_requested(enemy_type: String)
+## consts
+const ENEMY_DICT := {
+	\"shahid\": preload(\"uid://de1yhhph76fv7\"),
+	\"slingshot\": preload(\"res://objects/Enemies/shahid canon/main.tscn\")
+}
+## exports
+@export var spawn_delay := 1.0  # Make cooldown configurable
+## public vars
+## private vars
+var _spawn_timer := 0.0
+
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	spawn_requested.connect(_on_spawn_requested)
+
+func _physics_process(delta: float) -> void:
+	# Update cooldown timer
+	if _spawn_timer > 0:
+		_spawn_timer -= delta
+	
+	# Only request spawn when timer is ready
+	for enemy_type in ENEMY_DICT:
+		if _spawn_timer <= 0 and get_parent().request_spawn(enemy_type):
+			_spawn_timer = spawn_delay
+			spawn_requested.emit(enemy_type)
+
+##### PUBLIC METHODS #####
+func enemy_spawn(enemy_type: String) -> void:
+	var enemy = ENEMY_DICT[enemy_type].instantiate()
+	Globals.baza.call_deferred(\"add_child\", enemy)
+	enemy.global_position = global_position + Vector2(randf_range(5.0, 10.0), randf_range(5.0, 10.0))
+
+##### PRIVATE METHODS #####
+func _on_spawn_requested(enemy_type: String) -> void:
+	enemy_spawn(enemy_type)
+"
+
+[sub_resource type="GDScript" id="GDScript_0xxfq"]
+script/source = "extends Node2D
+## signals
+signal spawn_requested(enemy_type: String)
+## consts
+const ENEMY_DICT := {
+	\"shahid\": preload(\"uid://de1yhhph76fv7\"),
+	\"slingshot\": preload(\"res://objects/Enemies/shahid canon/main.tscn\")
+}
+## exports
+@export var spawn_delay := 1.0  # Make cooldown configurable
+## public vars
+## private vars
+var _spawn_timer := 0.0
+
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	spawn_requested.connect(_on_spawn_requested)
+
+func _physics_process(delta: float) -> void:
+	# Update cooldown timer
+	if _spawn_timer > 0:
+		_spawn_timer -= delta
+	
+	# Only request spawn when timer is ready
+	for enemy_type in ENEMY_DICT:
+		if _spawn_timer <= 0 and get_parent().request_spawn(enemy_type):
+			_spawn_timer = spawn_delay
+			spawn_requested.emit(enemy_type)
+
+##### PUBLIC METHODS #####
+func enemy_spawn(enemy_type: String) -> void:
+	var enemy = ENEMY_DICT[enemy_type].instantiate()
+	Globals.baza.call_deferred(\"add_child\", enemy)
+	enemy.global_position = global_position + Vector2(randf_range(5.0, 10.0), randf_range(5.0, 10.0))
+
+##### PRIVATE METHODS #####
+func _on_spawn_requested(enemy_type: String) -> void:
+	enemy_spawn(enemy_type)
+"
+
+[sub_resource type="GDScript" id="GDScript_py14k"]
+script/source = "extends Node
+## signal
+## enums
+## consts
+const RES_DICT := {
+	\"coal\": preload(\"res://objects/Resources/Coal/main.tscn\"),
+	\"catnip\": preload(\"res://objects/Resources/Catnip/main.tscn\")
+}
+## exports
+@export var res_spawn_limits := {
+	\"coal\": 12,
+	\"catnip\": 16
+}
+## public vars
+## private vars
+#var _res_spawn_counts := {}
+## onready vars
+# \"obj_\" for node references;
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	for res_type in res_spawn_limits.keys():
+		Globals.res_spawn_counts[res_type] = 0
+func _physics_process(_delta: float) -> void:
+	for res_type in res_spawn_limits.keys():
+		if Globals.res_spawn_counts[res_type] < res_spawn_limits[res_type]:
+			Globals.res_spawn_counts[res_type] += 1
+			var res = RES_DICT[res_type].instantiate()
+			Globals.baza.call_deferred(\"add_child\", res)
+			res.global_position = Vector2(randf_range(Globals.spawn_borders[\"left\"]+50,
+			Globals.spawn_borders[\"right\"]-50), randf_range(Globals.spawn_borders[\"down\"]-50, Globals.spawn_borders[\"up\"]+50))
+##### PUBLIC METHODS #####
+##### PRIVATE METHODS #####
+"
+
+[node name="BAZA" type="Node2D" unique_id=2063133488]
+script = ExtResource("1_eg1gw")
+
+[node name="UnderMapLayer" type="TileMapLayer" parent="." unique_id=1558563998]
+material = SubResource("ShaderMaterial_7ant7")
+tile_map_data = PackedByteArray("AAAAAAAAAgAAAAAAAAAAAP//AgAAAAAAAAD/////AgAAAAAAAAAAAP7/AgAAAAAAAAABAP//AgAAAAAAAAD+/xAAAgAAAAAAAAD+/w8AAgAAAAAAAAD+/w4AAgAAAAAAAAD+/w0AAgAAAAAAAAD+/wwAAgAAAAAAAAD+/wsAAgAAAAAAAAD8/w0AAgAAAAAAAAD9/w0AAgAAAAAAAAD//w0AAgAAAAAAAAAAAA0AAgAAAAAAAADw/wEAAgAAAAAAAADw/wIAAgAAAAAAAADx/wIAAgAAAAAAAADy/wIAAgAAAAAAAADy/wMAAgAAAAAAAADx/wMAAgAAAAAAAAABAPT/AgAAAAAAAAABAPP/AgAAAAAAAAABAPL/AgAAAAAAAAAAAPP/AgAAAAAAAAACAPP/AgAAAAAAAAACAPL/AgAAAAAAAAAOAP7/AgAAAAAAAAAOAP3/AgAAAAAAAAANAP3/AgAAAAAAAAANAP7/AgAAAAAAAAANAP//AgAAAAAAAAAMAP//AgAAAAAAAAAMAP7/AgAAAAAAAAD9/w4AAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_p7cft")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=635501767]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAABAAAABgAAAAMAAAABAAEABgAAAAMAAAACAAAABgAAAAMAAAAAAAEABgAAAAMAAAABAAIABgAAAAMAAAACAAEABgAAAAMAAAADAAAABgAAAAMAAAACAP//BgAAAAMAAAACAP7/BgAAAAMAAAABAP3/BgAAAAMAAAAAAP3/BgAAAAMAAAABAP7/BgAAAAMAAAD///3/BgAAAAMAAAD///7/BgAAAAMAAAD+////BgAAAAMAAAD//wEABgAAAAMAAAAAAAIABgAAAAMAAAD//wIABgAAAAMAAAD+/wEABgAAAAMAAAD+/wAABgAAAAMAAAD+/wIABgAAAAMAAAD9/wEABgAAAAMAAAD+//7/BgAAAAMAAAACAP3/BgAAAAMAAAADAP7/BgAAAAMAAAADAP//BgAAAAMAAAD9/wIABgAAAAMAAAADAPz/BgAAAAMAAAADAP3/BgAAAAMAAAD9/wAABgAAAAMAAAD9////BgAAAAMAAAACAPz/BgAAAAMAAAABAPz/BgAAAAMAAAAAAPz/BgAAAAMAAAD9//7/BgAAAAMAAAD+//3/BgAAAAMAAAD///z/BgAAAAMAAAAAAAMABgAAAAMAAAD//wMABgAAAAMAAAD+/wMABgAAAAMAAAD9/wMABgAAAAMAAAD8/wMABgAAAAMAAAD9//3/BgAAAAMAAAD8//7/BgAAAAMAAAD8////BgAAAAMAAAD8/wAABgAAAAMAAAD8/wEABgAAAAMAAAD8/wIABgAAAAMAAAABAAMABgAAAAMAAAACAAIABgAAAAMAAAADAAEABgAAAAMAAAAEAAAABgAAAAMAAAAEAP//BgAAAAMAAAAEAP7/BgAAAAMAAAAEAP3/BgAAAAMAAAAEAPz/BgAAAAMAAAAEAPv/BgAAAAMAAAADAPv/BgAAAAMAAAACAPv/BgAAAAMAAAABAPv/BgAAAAMAAAAAAPv/BgAAAAMAAAD///v/BgAAAAMAAAD+//z/BgAAAAMAAAD//wQABgAAAAMAAAD+/wQABgAAAAMAAAD9/wQABgAAAAMAAAD8/wQABgAAAAMAAAD7/wQABgAAAAMAAAD6/wQABgAAAAMAAAD6/wUABgAAAAMAAAD6/wYABgAAAAMAAAD7/wYABgAAAAMAAAD7/wUABgAAAAMAAAD8/wUABgAAAAMAAAD8/wYABgAAAAMAAAD9/wUABgAAAAMAAAD9/wYABgAAAAMAAAD8/wcABgAAAAMAAAD7/wcABgAAAAMAAAD9/wcABgAAAAMAAAD+/wYABgAAAAMAAAD//wUABgAAAAMAAAD+/wUABgAAAAMAAAD+/wcABgAAAAMAAAD+/wgABgAAAAMAAAD9/wgABgAAAAMAAAD8/wgABgAAAAMAAAD+/wkABgAAAAMAAAD9/wkABgAAAAMAAAD//wcABgAAAAMAAAAAAAYABgAAAAMAAAD//wYABgAAAAMAAAAAAAUABgAAAAMAAAABAAUABgAAAAMAAAAAAAQABgAAAAMAAAABAAQABgAAAAMAAAACAAMABgAAAAMAAAADAAMABgAAAAMAAAACAAQABgAAAAMAAAAEAAIABgAAAAMAAAAFAAEABgAAAAMAAAADAAIABgAAAAMAAAAEAAEABgAAAAMAAAAFAAAABgAAAAMAAAAGAAAABgAAAAMAAAAHAP//BgAAAAMAAAAIAP7/BgAAAAMAAAAJAP3/BgAAAAMAAAAIAP3/BgAAAAMAAAAJAPz/BgAAAAMAAAAIAPz/BgAAAAMAAAAIAPv/BgAAAAMAAAAHAPz/BgAAAAMAAAAHAP3/BgAAAAMAAAAHAP7/BgAAAAMAAAAGAP7/BgAAAAMAAAAFAP//BgAAAAMAAAAFAP7/BgAAAAMAAAAGAP//BgAAAAMAAAAFAP3/BgAAAAMAAAAFAPz/BgAAAAMAAAAGAPz/BgAAAAMAAAAGAP3/BgAAAAMAAAAGAPv/BgAAAAMAAAAHAPv/BgAAAAMAAAAGAPr/BgAAAAMAAAAFAPr/BgAAAAMAAAAGAPn/BgAAAAMAAAAFAPn/BgAAAAMAAAAFAPj/BgAAAAMAAAAEAPj/BgAAAAMAAAAEAPf/BgAAAAMAAAADAPf/BgAAAAMAAAADAPb/BgAAAAMAAAACAPb/BgAAAAMAAAACAPf/BgAAAAMAAAABAPj/BgAAAAMAAAACAPj/BgAAAAMAAAACAPn/BgAAAAMAAAADAPn/BgAAAAMAAAAEAPn/BgAAAAMAAAAEAPr/BgAAAAMAAAAFAPv/BgAAAAMAAAADAPj/BgAAAAMAAAADAPr/BgAAAAMAAAACAPr/BgAAAAMAAAABAPr/BgAAAAMAAAAAAPr/BgAAAAMAAAD+//v/BgAAAAMAAAD9//z/BgAAAAMAAAD8//3/BgAAAAMAAAD7//7/BgAAAAMAAAD6////BgAAAAMAAAD6/wAABgAAAAMAAAD5/wEABgAAAAMAAAD6/wEABgAAAAMAAAD6/wIABgAAAAMAAAD6/wMABgAAAAMAAAD7/wMABgAAAAMAAAD5/wUABgAAAAMAAAD5/wQABgAAAAMAAAD4/wQABgAAAAMAAAD4/wMABgAAAAMAAAD3/wMABgAAAAMAAAD3/wIABgAAAAMAAAD4/wEABgAAAAMAAAD5/wAABgAAAAMAAAD3/wEABgAAAAMAAAD4/wAABgAAAAMAAAD5////BgAAAAMAAAD6//7/BgAAAAMAAAD7//3/BgAAAAMAAAD8//z/BgAAAAMAAAD9//v/BgAAAAMAAAD///r/BgAAAAMAAAAAAPn/BgAAAAMAAAABAPf/BgAAAAMAAAAAAPj/BgAAAAMAAAD///n/BgAAAAMAAAD+//r/BgAAAAMAAAABAPn/BgAAAAMAAAD7/wAABgAAAAMAAAD7/wEABgAAAAMAAAD7/wIABgAAAAMAAAD7////BgAAAAMAAAD5/wIABgAAAAMAAAD5/wMABgAAAAMAAAD4/wIABgAAAAMAAAAHAPr/BgAAAAMAAAD3/wQABgAAAAMAAAD2/wEABgAAAAMAAAD3/wAABgAAAAMAAAD2//f/BgAAAAMAAAD3//f/BgAAAAMAAAD3//j/BgAAAAMAAAD3//n/BgAAAAMAAAD4//n/BgAAAAMAAAD4//r/BgAAAAMAAAD5//r/BgAAAAMAAAD6//v/BgAAAAMAAAD7//v/BgAAAAMAAAD7//z/BgAAAAMAAAAIAAgABgAAAAMAAAAIAAcABgAAAAMAAAAHAAcABgAAAAMAAAAHAAYABgAAAAMAAAAGAAYABgAAAAMAAAAGAAUABgAAAAMAAAAFAAUABgAAAAMAAAAFAAQABgAAAAMAAAAEAAQABgAAAAMAAAAEAAMABgAAAAMAAAAJAAcABgAAAAMAAAAKAAYABgAAAAMAAAAKAAUABgAAAAMAAAALAAUABgAAAAMAAAALAAQABgAAAAMAAAAMAAQABgAAAAMAAAAMAAMABgAAAAMAAAANAAMABgAAAAMAAAAOAAIABgAAAAMAAAAPAAEABgAAAAMAAAAQAAAABgAAAAMAAAARAP//BgAAAAMAAAARAP7/BgAAAAMAAAAQAP7/BgAAAAMAAAAQAP3/BgAAAAMAAAAPAP3/BgAAAAMAAAAPAPz/BgAAAAMAAAAOAPz/BgAAAAMAAAAOAPv/BgAAAAMAAAAOAPr/BgAAAAMAAAANAPr/BgAAAAMAAAANAPn/BgAAAAMAAAAMAPn/BgAAAAMAAAAMAPj/BgAAAAMAAAALAPj/BgAAAAMAAAALAPf/BgAAAAMAAAAKAPf/BgAAAAMAAAAKAPb/BgAAAAMAAAAJAPb/BgAAAAMAAAAJAPX/BgAAAAMAAAAIAPb/BgAAAAMAAAAJAPf/BgAAAAMAAAAJAPj/BgAAAAMAAAAIAPj/BgAAAAMAAAAHAPj/BgAAAAMAAAAHAPn/BgAAAAMAAAAIAPn/BgAAAAMAAAAIAPf/BgAAAAMAAAAHAPf/BgAAAAMAAAAGAPj/BgAAAAMAAAAJAPn/BgAAAAMAAAAJAPr/BgAAAAMAAAAKAPr/BgAAAAMAAAAKAPv/BgAAAAMAAAALAPv/BgAAAAMAAAALAPz/BgAAAAMAAAAMAPz/BgAAAAMAAAAMAP3/BgAAAAMAAAAOAP//BgAAAAMAAAANAAAABgAAAAMAAAAMAAEABgAAAAMAAAALAAEABgAAAAMAAAAKAAIABgAAAAMAAAAJAAMABgAAAAMAAAAIAAMABgAAAAMAAAAIAAQABgAAAAMAAAAIAAUABgAAAAMAAAAIAAYABgAAAAMAAAAJAAYABgAAAAMAAAAJAAUABgAAAAMAAAAHAAUABgAAAAMAAAAHAAQABgAAAAMAAAAGAAQABgAAAAMAAAAGAAMABgAAAAMAAAAFAAMABgAAAAMAAAAFAAIABgAAAAMAAAAGAAIABgAAAAMAAAAHAAMABgAAAAMAAAAJAAQABgAAAAMAAAAKAAMABgAAAAMAAAALAAIABgAAAAMAAAAMAAIABgAAAAMAAAANAAEABgAAAAMAAAAOAAAABgAAAAMAAAAOAAEABgAAAAMAAAANAAIABgAAAAMAAAALAAMABgAAAAMAAAAPAAAABgAAAAMAAAAQAP//BgAAAAMAAAAPAP//BgAAAAMAAAAPAP7/BgAAAAMAAAANAPv/BgAAAAMAAAAMAPr/BgAAAAMAAAALAPn/BgAAAAMAAAAKAPj/BgAAAAMAAAAKAPn/BgAAAAMAAAALAPr/BgAAAAMAAAAMAPv/BgAAAAMAAAANAPz/BgAAAAMAAAAIAPr/BgAAAAMAAAAJAPv/BgAAAAMAAAAKAPz/BgAAAAMAAAAKAP3/BgAAAAMAAAAKAP7/BgAAAAMAAAAKAP//BgAAAAMAAAAKAAAABgAAAAMAAAAKAAEABgAAAAMAAAAJAAIABgAAAAMAAAAJAAEABgAAAAMAAAAIAAIABgAAAAMAAAAIAAEABgAAAAMAAAAHAAIABgAAAAMAAAAHAAEABgAAAAMAAAAKAAQABgAAAAMAAAAGAAEABgAAAAMAAAAIAAAABgAAAAMAAAAJAP//BgAAAAMAAAALAAAABgAAAAMAAAAMAAAABgAAAAMAAAALAP7/BgAAAAMAAAALAP3/BgAAAAMAAAAJAP7/BgAAAAMAAAAIAP//BgAAAAMAAAAJAAAABgAAAAMAAAALAP//BgAAAAMAAAAHAAAABgAAAAMAAAAHAAkABgAAAAMAAAAGAAoABgAAAAMAAAAFAAsABgAAAAMAAAAEAAwABgAAAAMAAAADAA0ABgAAAAMAAAACAA4ABgAAAAMAAAABAA4ABgAAAAMAAAABAA8ABgAAAAMAAAAAAA8ABgAAAAMAAAAAABAABgAAAAMAAAD//xAABgAAAAMAAAD//xEABgAAAAMAAAD+/xEABgAAAAMAAAD+/xIABgAAAAMAAAD9/xMABgAAAAMAAAD9/xIABgAAAAMAAAD8/xIABgAAAAMAAAD8/xEABgAAAAMAAAD7/xIABgAAAAMAAAD7/xEABgAAAAMAAAD6/xEABgAAAAMAAAD6/xAABgAAAAMAAAD5/xAABgAAAAMAAAD5/w8ABgAAAAMAAAD4/w8ABgAAAAMAAAD4/w4ABgAAAAMAAAD3/w4ABgAAAAMAAAD3/w0ABgAAAAMAAAD2/w0ABgAAAAMAAAD1/w0ABgAAAAMAAAD1/wwABgAAAAMAAAD0/wwABgAAAAMAAADz/wwABgAAAAMAAAD0/wsABgAAAAMAAAD1/woABgAAAAMAAAD2/wkABgAAAAMAAAD3/wgABgAAAAMAAAD3/wkABgAAAAMAAAD3/woABgAAAAMAAAD3/wsABgAAAAMAAAD3/wwABgAAAAMAAAD4/wwABgAAAAMAAAD4/w0ABgAAAAMAAAD5/w4ABgAAAAMAAAD6/w8ABgAAAAMAAAD7/xAABgAAAAMAAAD8/xAABgAAAAMAAAD8/xMABgAAAAMAAAD8/xQABgAAAAMAAAD7/xMABgAAAAMAAAD6/xIABgAAAAMAAAD2/wwABgAAAAMAAAD1/wsABgAAAAMAAAD0/woABgAAAAMAAAD2/woABgAAAAMAAAD2/wsABgAAAAMAAAD//w8ABgAAAAMAAAAAAA4ABgAAAAMAAAABAAwABgAAAAMAAAACAAsABgAAAAMAAAADAAoABgAAAAMAAAAEAAoABgAAAAMAAAAFAAkABgAAAAMAAAAGAAgABgAAAAMAAAAHAAgABgAAAAMAAAAGAAkABgAAAAMAAAAFAAoABgAAAAMAAAAEAAsABgAAAAMAAAADAAsABgAAAAMAAAADAAwABgAAAAMAAAACAA0ABgAAAAMAAAABAA0ABgAAAAMAAAD//w4ABgAAAAMAAAD9/xAABgAAAAMAAAD9/w8ABgAAAAMAAAABAAsABgAAAAMAAAACAAoABgAAAAMAAAADAAkABgAAAAMAAAAEAAkABgAAAAMAAAAEAAgABgAAAAMAAAAFAAgABgAAAAMAAAAFAAcABgAAAAMAAAAGAAcABgAAAAMAAAAEAAUABgAAAAMAAAAEAAYABgAAAAMAAAAEAAcABgAAAAMAAAADAAgABgAAAAMAAAACAAkABgAAAAMAAAABAAkABgAAAAMAAAAAAAkABgAAAAMAAAD//woABgAAAAMAAAACAAgABgAAAAMAAAAFAAYABgAAAAMAAAADAAUABgAAAAMAAAADAAQABgAAAAMAAAACAAYABgAAAAMAAAABAAcABgAAAAMAAAAAAAgABgAAAAMAAAD//wkABgAAAAMAAAD//wsABgAAAAMAAAD//wwABgAAAAMAAAACAAwABgAAAAMAAAD9/xEABgAAAAMAAAAAAAwABgAAAAMAAAABAAoABgAAAAMAAAACAAcABgAAAAMAAAAAAAsABgAAAAMAAAAAAAoABgAAAAMAAAAAAAcABgAAAAMAAAD//wgABgAAAAMAAAACAAUABgAAAAMAAAABAAYABgAAAAMAAAADAAcABgAAAAMAAAADAAYABgAAAAMAAAABAAgABgAAAAMAAAAPAPv/BgAAAAMAAAAQAPv/BgAAAAMAAAAQAPz/BgAAAAMAAAARAPz/BgAAAAMAAAARAP3/BgAAAAMAAAASAP3/BgAAAAMAAAASAP7/BgAAAAMAAAAPAPr/BgAAAAMAAAAOAPn/BgAAAAMAAAANAPj/BgAAAAMAAAAMAPf/BgAAAAMAAAAMAPb/BgAAAAMAAAALAPb/BgAAAAMAAAAKAPX/BgAAAAMAAAAJAPT/BgAAAAMAAAAIAPT/BgAAAAMAAAAIAPP/BgAAAAMAAAAHAPT/BgAAAAMAAAAKAPT/BgAAAAMAAAAJAPP/BgAAAAMAAAAIAPL/BgAAAAMAAAAHAPL/BgAAAAMAAAAGAPP/BgAAAAMAAAAGAPL/BgAAAAMAAAAFAPL/BgAAAAMAAAAFAPH/BgAAAAMAAAAEAPL/BgAAAAMAAAAEAPH/BgAAAAMAAAADAPL/BgAAAAMAAAACAPT/BgAAAAMAAAACAPX/BgAAAAMAAAADAPX/BgAAAAMAAAAEAPb/BgAAAAMAAAAFAPX/BgAAAAMAAAAFAPb/BgAAAAMAAAAGAPX/BgAAAAMAAAAHAPX/BgAAAAMAAAAIAPX/BgAAAAMAAAAHAPP/BgAAAAMAAAAGAPT/BgAAAAMAAAAGAPb/BgAAAAMAAAAHAPb/BgAAAAMAAAAGAPf/BgAAAAMAAAAFAPf/BgAAAAMAAAAEAPX/BgAAAAMAAAAFAPT/BgAAAAMAAAAEAPT/BgAAAAMAAAAEAPP/BgAAAAMAAAADAPT/BgAAAAMAAAADAPP/BgAAAAMAAAAFAPP/BgAAAAMAAAAEAPD/BgAAAAMAAAAGAPH/BgAAAAMAAAAFAPD/BgAAAAMAAAAHAPH/BgAAAAMAAAAGAPD/BgAAAAMAAAAFAO//BgAAAAMAAAAEAO//BgAAAAMAAAAEAO7/BgAAAAMAAAADAO7/BgAAAAMAAAACAO7/BgAAAAMAAAACAO3/BgAAAAMAAAABAO3/BgAAAAMAAAAAAO3/BgAAAAMAAAAAAOz/BgAAAAMAAAD//+3/BgAAAAMAAAD+/+7/BgAAAAMAAAD9/+//BgAAAAMAAAD8//D/BgAAAAMAAAD7//H/BgAAAAMAAAD6//L/BgAAAAMAAAD5//P/BgAAAAMAAAD4//T/BgAAAAMAAAD3//X/BgAAAAMAAAD2//b/BgAAAAMAAAD//+7/BgAAAAMAAAABAOz/BgAAAAMAAAADAO3/BgAAAAMAAAACAOz/BgAAAAMAAAABAO7/BgAAAAMAAAABAO//BgAAAAMAAAABAPD/BgAAAAMAAAABAPH/BgAAAAMAAAACAPH/BgAAAAMAAAADAPD/BgAAAAMAAAADAO//BgAAAAMAAAACAO//BgAAAAMAAAACAPD/BgAAAAMAAAADAPH/BgAAAAMAAAAAAPH/BgAAAAMAAAD///H/BgAAAAMAAAD+//H/BgAAAAMAAAD9//H/BgAAAAMAAAD9//D/BgAAAAMAAAD8//H/BgAAAAMAAAD4//X/BgAAAAMAAAD5//X/BgAAAAMAAAD5//b/BgAAAAMAAAD5//f/BgAAAAMAAAD6//f/BgAAAAMAAAD6//j/BgAAAAMAAAD8//n/BgAAAAMAAAD9//n/BgAAAAMAAAD+//n/BgAAAAMAAAD///j/BgAAAAMAAAAAAPf/BgAAAAMAAAABAPb/BgAAAAMAAAD9//L/BgAAAAMAAAD8//L/BgAAAAMAAAD7//P/BgAAAAMAAAD6//T/BgAAAAMAAAD6//X/BgAAAAMAAAD6//b/BgAAAAMAAAD7//f/BgAAAAMAAAD///X/BgAAAAMAAAD///P/BgAAAAMAAAD+//P/BgAAAAMAAAD9//P/BgAAAAMAAAD8//P/BgAAAAMAAAD7//T/BgAAAAMAAAD4//f/BgAAAAMAAAD5//j/BgAAAAMAAAD8//b/BgAAAAMAAAAAAPT/BgAAAAMAAAAAAPX/BgAAAAMAAAD///b/BgAAAAMAAAAAAPb/BgAAAAMAAAD///f/BgAAAAMAAAD+//T/BgAAAAMAAAD9//T/BgAAAAMAAAD8//T/BgAAAAMAAAD5//T/BgAAAAMAAAD6//P/BgAAAAMAAAD7//L/BgAAAAMAAAD+/+//BgAAAAMAAAD//+//BgAAAAMAAAD///D/BgAAAAMAAAAAAPD/BgAAAAMAAAAAAO//BgAAAAMAAAD+//D/BgAAAAMAAAAAAO7/BgAAAAMAAAD+//L/BgAAAAMAAAD8//X/BgAAAAMAAAD7//b/BgAAAAMAAAD4//b/BgAAAAMAAAD3//b/BgAAAAMAAAD5//n/BgAAAAMAAAD7//r/BgAAAAMAAAD8//v/BgAAAAMAAAD8//r/BgAAAAMAAAD9//r/BgAAAAMAAAD4//j/BgAAAAMAAAD9//j/BgAAAAMAAAD+//j/BgAAAAMAAAD+//f/BgAAAAMAAAD7//X/BgAAAAMAAAD9//X/BgAAAAMAAAD///L/BgAAAAMAAAABAPX/BgAAAAMAAAD1//f/BgAAAAMAAAD0//j/BgAAAAMAAADz//n/BgAAAAMAAADy//r/BgAAAAMAAADx//v/BgAAAAMAAADy//v/BgAAAAMAAADx//z/BgAAAAMAAADw//3/BgAAAAMAAADv//7/BgAAAAMAAADu////BgAAAAMAAADt/wAABgAAAAMAAADs/wEABgAAAAMAAADs/wIABgAAAAMAAADr/wIABgAAAAMAAADr/wMABgAAAAMAAADq/wMABgAAAAMAAADq/wQABgAAAAMAAADr/wQABgAAAAMAAADr/wUABgAAAAMAAADs/wUABgAAAAMAAADt/wUABgAAAAMAAADt/wYABgAAAAMAAADu/wYABgAAAAMAAADu/wcABgAAAAMAAADv/wcABgAAAAMAAADv/wgABgAAAAMAAADw/wgABgAAAAMAAADx/wgABgAAAAMAAADx/wkABgAAAAMAAADy/wkABgAAAAMAAADy/woABgAAAAMAAADz/woABgAAAAMAAADz/wsABgAAAAMAAADy/wsABgAAAAMAAADx/woABgAAAAMAAADw/wcABgAAAAMAAADv/wYABgAAAAMAAADu/wUABgAAAAMAAADt/wQABgAAAAMAAADs/wQABgAAAAMAAADt/wMABgAAAAMAAADs/wMABgAAAAMAAADv//3/BgAAAAMAAADw//z/BgAAAAMAAADu//7/BgAAAAMAAADt////BgAAAAMAAADs/wAABgAAAAMAAADr/wEABgAAAAMAAADq/wIABgAAAAMAAADt/wEABgAAAAMAAADt/wIABgAAAAMAAADu/wIABgAAAAMAAADu/wMABgAAAAMAAADv/wMABgAAAAMAAADv/wQABgAAAAMAAADw/wQABgAAAAMAAADw/wUABgAAAAMAAADx/wUABgAAAAMAAADy/wUABgAAAAMAAADy/wYABgAAAAMAAADz/wYABgAAAAMAAADz/wcABgAAAAMAAAD0/wcABgAAAAMAAAD0/wgABgAAAAMAAAD1/wgABgAAAAMAAAD2/wgABgAAAAMAAAD4/woABgAAAAMAAAD4/wsABgAAAAMAAAD1/wkABgAAAAMAAAD0/wkABgAAAAMAAAD5/wsABgAAAAMAAAD5/wwABgAAAAMAAAD6/wwABgAAAAMAAAD6/w0ABgAAAAMAAAD7/w0ABgAAAAMAAAD7/w4ABgAAAAMAAAD6/w4ABgAAAAMAAAD5/w0ABgAAAAMAAADx/wQABgAAAAMAAADx/wYABgAAAAMAAADy/wcABgAAAAMAAADz/wgABgAAAAMAAADy/wgABgAAAAMAAADx/wcABgAAAAMAAADw/wYABgAAAAMAAADv/wUABgAAAAMAAADu/wQABgAAAAMAAADz/wkABgAAAAMAAAD8/w4ABgAAAAMAAAD8/w8ABgAAAAMAAAD7/w8ABgAAAAMAAAD9/wwABgAAAAMAAAD8/wwABgAAAAMAAAD8/wsABgAAAAMAAAD7/wsABgAAAAMAAAD7/woABgAAAAMAAAD+/woABgAAAAMAAAD9/woABgAAAAMAAAD9/wsABgAAAAMAAAD8/woABgAAAAMAAAD7/wkABgAAAAMAAAD6/woABgAAAAMAAAD6/wkABgAAAAMAAAD5/woABgAAAAMAAAD6/wsABgAAAAMAAAD7/wwABgAAAAMAAAD6/wgABgAAAAMAAAD5/wgABgAAAAMAAAD5/wkABgAAAAMAAAD8/wkABgAAAAMAAAD7/wgABgAAAAMAAAD6/wcABgAAAAMAAAD5/wcABgAAAAMAAAD5/wYABgAAAAMAAAD4/wYABgAAAAMAAAD4/wUABgAAAAMAAAD3/wUABgAAAAMAAAD2/wQABgAAAAMAAAD2/wMABgAAAAMAAAD1/wMABgAAAAMAAAD1/wIABgAAAAMAAAD0/wIABgAAAAMAAAD0/wEABgAAAAMAAADz/wEABgAAAAMAAADz/wAABgAAAAMAAADy/wAABgAAAAMAAADy////BgAAAAMAAADx////BgAAAAMAAADx//7/BgAAAAMAAADw//7/BgAAAAMAAADv////BgAAAAMAAADv/wAABgAAAAMAAADv/wEABgAAAAMAAADy/wQABgAAAAMAAADz/wQABgAAAAMAAADz/wUABgAAAAMAAAD0/wUABgAAAAMAAAD0/wYABgAAAAMAAAD1/wYABgAAAAMAAAD1/wcABgAAAAMAAAD2/wcABgAAAAMAAAD3/wcABgAAAAMAAAD3/wYABgAAAAMAAAD2/wYABgAAAAMAAAD2/wUABgAAAAMAAAD1/wQABgAAAAMAAAD0/wAABgAAAAMAAADy//7/BgAAAAMAAADx//3/BgAAAAMAAAD1/wEABgAAAAMAAADz////BgAAAAMAAADy/wEABgAAAAMAAADu/wEABgAAAAMAAADu/wAABgAAAAMAAADv/wIABgAAAAMAAADw/wMABgAAAAMAAAD1/wUABgAAAAMAAAD4/wgABgAAAAMAAAD0/wQABgAAAAMAAAD4/wcABgAAAAMAAAD4/wkABgAAAAMAAAD2/wIABgAAAAMAAAD0/wMABgAAAAMAAADz/wMABgAAAAMAAADz/wIABgAAAAMAAADx/wEABgAAAAMAAADx/wAABgAAAAMAAADw/wAABgAAAAMAAADw////BgAAAAMAAADz//3/BgAAAAMAAAD0//z/BgAAAAMAAAD1//v/BgAAAAMAAAD1//z/BgAAAAMAAAD2//z/BgAAAAMAAAD1//3/BgAAAAMAAAD2//3/BgAAAAMAAAD2//7/BgAAAAMAAAD2////BgAAAAMAAAD3////BgAAAAMAAAD1////BgAAAAMAAAD1/wAABgAAAAMAAAD2/wAABgAAAAMAAAD0////BgAAAAMAAAD0//7/BgAAAAMAAADz//7/BgAAAAMAAADy//3/BgAAAAMAAADy//z/BgAAAAMAAADz//v/BgAAAAMAAAD0//r/BgAAAAMAAAD1//n/BgAAAAMAAAD2//j/BgAAAAMAAAD1//j/BgAAAAMAAAD0//n/BgAAAAMAAADz//r/BgAAAAMAAAD2//n/BgAAAAMAAAD1//r/BgAAAAMAAAD0//v/BgAAAAMAAADz//z/BgAAAAMAAAD0//3/BgAAAAMAAAD1//7/BgAAAAMAAAD3//v/BgAAAAMAAAD4//v/BgAAAAMAAAD5//z/BgAAAAMAAAD4//3/BgAAAAMAAAD4//7/BgAAAAMAAAD4////BgAAAAMAAAD5//7/BgAAAAMAAAD6//3/BgAAAAMAAAD5//3/BgAAAAMAAAD6//z/BgAAAAMAAAD3//z/BgAAAAMAAAD3//7/BgAAAAMAAAD4//z/BgAAAAMAAAD3//3/BgAAAAMAAAD2//r/BgAAAAMAAAD2//v/BgAAAAMAAAD3//r/BgAAAAMAAAD5/xEABgAAAAMAAAD4/xEABgAAAAMAAAD4/xAABgAAAAMAAAD3/xAABgAAAAMAAAD3/w8ABgAAAAMAAAD2/w8ABgAAAAMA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AAD6/+//BgAAAAMAAAD7/+7/BgAAAAMAAAD8/+3/BgAAAAMAAAD9/+z/BgAAAAMAAAD+/+v/BgAAAAMAAAD//+r/BgAAAAMAAAAAAOn/BgAAAAMAAAABAOn/BgAAAAMAAAAEAOb/BgAAAAMAAAAAAOr/BgAAAAMAAAD//+v/BgAAAAMAAAD+/+z/BgAAAAMAAAD9/+3/BgAAAAMAAAD8/+7/BgAAAAMAAAD7/+//BgAAAAMAAAD5//D/BgAAAAMAAAD3//L/BgAAAAMAAAD1//T/BgAAAAMAAAD0//T/BgAAAAMAAADz//X/BgAAAAMAAADy//b/BgAAAAMAAADx//f/BgAAAAMAAADw//j/BgAAAAMAAADv//n/BgAAAAMAAADu//r/BgAAAAMAAADt//v/BgAAAAMAAADx//j/BgAAAAMAAADy//f/BgAAAAMAAADz//b/BgAAAAMAAAD0//X/BgAAAAMAAAD2//T/BgAAAAMAAAD3//P/BgAAAAMAAAD4//L/BgAAAAMAAAD5//H/BgAAAAMAAAD1//X/BgAAAAMAAAD0//b/BgAAAAMAAADz//f/BgAAAAMAAADw//n/BgAAAAMAAADv//r/BgAAAAMAAADu//v/BgAAAAMAAADt//z/BgAAAAMAAADs//z/BgAAAAMAAADs//3/BgAAAAMAAADr//7/BgAAAAMAAADq////BgAAAAMAAADr////BgAAAAMAAADs//7/BgAAAAMAAADt//3/BgAAAAMAAADu//z/BgAAAAMAAADv//v/BgAAAAMAAADw//r/BgAAAAMAAADx//n/BgAAAAMAAADy//j/BgAAAAMAAADq/wAABgAAAAMAAADp/wEABgAAAAMAAADo/wIABgAAAAMAAADo/wMABgAAAAMAAADo/wQABgAAAAMAAADo/wUABgAAAAMAAADp/wYABgAAAAMAAADp/wcABgAAAAMAAADq/wcABgAAAAMAAADq/wgABgAAAAMAAADr/wgABgAAAAMAAADr/wkABgAAAAMAAADr/woABgAAAAMAAADs/woABgAAAAMAAADs/wsABgAAAAMAAADs/wwABgAAAAMAAADt/wwABgAAAAMAAADt/w0ABgAAAAMAAADu/w0ABgAAAAMAAADu/w4ABgAAAAMAAADv/w4ABgAAAAMAAADv/w8ABgAAAAMAAADw/w8ABgAAAAMAAADw/w4ABgAAAAMAAADv/w0ABgAAAAMAAADu/wwABgAAAAMAAADu/wsABgAAAAMAAADt/wsABgAAAAMAAADt/woABgAAAAMAAADs/wkABgAAAAMAAADp/wgABgAAAAMAAADv/wwABgAAAAMAAADw/w0ABgAAAAMAAADx/w4ABgAAAAMAAADx/w8ABgAAAAMAAADy/w8ABgAAAAMAAADy/xAABgAAAAMAAADz/xAABgAAAAMAAADz/xEABgAAAAMAAAD0/xEABgAAAAMAAAD0/xIABgAAAAMAAAD0/xMABgAAAAMAAAD1/xMABgAAAAMAAAD1/xIABgAAAAMAAADn/wMABgAAAAMAAADn/wIABgAAAAMAAADn/wEABgAAAAMAAADo/wAABgAAAAMAAADn/wAABgAAAAMAAADo////BgAAAAMAAADp//7/BgAAAAMAAADq//3/BgAAAAMAAADr//z/BgAAAAMAAADr//3/BgAAAAMAAADq//7/BgAAAAMAAADp////BgAAAAMAAADo/wEABgAAAAMAAADp/wAABgAAAAMAAADv//j/BgAAAAMAAADw//f/BgAAAAMAAADx//b/BgAAAAMAAADy//X/BgAAAAMAAADz//T/BgAAAAMAAAD0//P/BgAAAAMAAAD1//L/BgAAAAMAAAD2//H/BgAAAAMAAAD6//D/BgAAAAMAAADv//f/BgAAAAMAAADu//j/BgAAAAMAAADt//n/BgAAAAMAAADs//r/BgAAAAMAAADr//v/BgAAAAMAAADq//z/BgAAAAMAAADs//v/BgAAAAMAAADt//r/BgAAAAMAAADu//n/BgAAAAMAAAACAOf/BgAAAAMAAAAGAOf/BgAAAAMAAAAFAOf/BgAAAAMAAAAFAOb/BgAAAAMAAAABAOf/BgAAAAMAAAAAAOf/BgAAAAMAAAD//+j/BgAAAAMAAAD+/+n/BgAAAAMAAAD9/+r/BgAAAAMAAAD8/+v/BgAAAAMAAAD7/+z/BgAAAAMAAAD6/+3/BgAAAAMAAAD5/+7/BgAAAAMAAAD4/+//BgAAAAMAAAD3//D/BgAAAAMAAADv/xAABgAAAAMAAADw/xAABgAAAAMAAADx/xAABgAAAAMAAADx/xEABgAAAAMAAADy/xEABgAAAAMAAADz/xIABgAAAAMAAAD2/xMABgAAAAMAAAD2/xQABgAAAAMAAAD3/xQABgAAAAMAAAD3/xUABgAAAAMAAAD4/xUABgAAAAMAAAD4/xYABgAAAAMAAAD5/xYABgAAAAMAAAD5/xcABgAAAAMAAAD6/xcABgAAAAMAAAD7/xcABgAAAAMAAAD2/xUABgAAAAMAAAD1/xQABgAAAAMAAAD8/xcABgAAAAMAAAD9/xcABgAAAAMAAAD+/xYABgAAAAMAAAD//xUABgAAAAMAAAAAABQABgAAAAMAAAABABMABgAAAAMAAAACABIABgAAAAMAAAADABEABgAAAAMAAAAEABAABgAAAAMAAAAFAA8ABgAAAAMAAAAGAA4ABgAAAAMAAAAHAA0ABgAAAAMAAAAIAAwABgAAAAMAAAAJAAsABgAAAAMAAAAKAAoABgAAAAMAAAALAAkABgAAAAMAAAAMAAkABgAAAAMAAAAMAAgABgAAAAMAAAD8/xgABgAAAAMAAAD9/xgABgAAAAMAAAD+/xcABgAAAAMAAAD//xYABgAAAAMAAAAAABUABgAAAAMAAAABABUABgAAAAMAAAACABQABgAAAAMAAAADABQABgAAAAMAAAAEABMABgAAAAMAAAAFABIABgAAAAMAAAAGABEABgAAAAMAAAAHABAABgAAAAMAAAAIAA8ABgAAAAMAAAAJAA4ABgAAAAMAAAAKAA4ABgAAAAMAAAAKAA0ABgAAAAMAAAALAA0ABgAAAAMAAAAMAAwABgAAAAMAAAANAAsABgAAAAMAAAAOAAoABgAAAAMAAAAPAAkABgAAAAMAAAAQAAgABgAAAAMAAAARAAcABgAAAAMAAAASAAYABgAAAAMAAAATAAUABgAAAAMAAAAUAAQABgAAAAMAAAAUAAMABgAAAAMAAAAVAAIABgAAAAMAAAAWAAEABgAAAAMAAAAWAAAABgAAAAMAAAAXAP//BgAAAAMAAAAWAP//BgAAAAMAAAAVAAEABgAAAAMAAAAUAAIABgAAAAMAAAATAAMABgAAAAMAAAASAAQABgAAAAMAAAARAAUABgAAAAMAAAAQAAYABgAAAAMAAAAPAAcABgAAAAMAAAAOAAgABgAAAAMAAAANAAkABgAAAAMAAAAMAAoABgAAAAMAAAALAAsABgAAAAMAAAAKAAwABgAAAAMAAAAJAA0ABgAAAAMAAAAIAA4ABgAAAAMAAAAHAA8ABgAAAAMAAAAGABAABgAAAAMAAAAFABEABgAAAAMAAAAEABIABgAAAAMAAAADABMABgAAAAMAAAAAABYABgAAAAMAAAAAABcABgAAAAMAAAD//xcABgAAAAMAAAD//xgABgAAAAMAAAABABYABgAAAAMAAAACABUABgAAAAMAAAD+/xgABgAAAAMAAAD9/xkABgAAAAMAAAD+/xkABgAAAAMAAAD//xkABgAAAAMAAAACABYABgAAAAMAAAADABUABgAAAAMAAAAEABQABgAAAAMAAAAFABMABgAAAAMAAAAGABMABgAAAAMAAAAGABIABgAAAAMAAAAHABIABgAAAAMAAAAHABEABgAAAAMAAAAIABEABgAAAAMAAAAIABAABgAAAAMAAAAJABAABgAAAAMAAAAJAA8ABgAAAAMAAAAKAA8ABgAAAAMAAAALAA4ABgAAAAMAAAAMAA0ABgAAAAMAAAANAAwABgAAAAMAAAACABcABgAAAAMAAAABABcABgAAAAMAAAABABgABgAAAAMAAAAAABkABgAAAAMAAAAAABoABgAAAAMAAAADABYABgAAAAMAAAAEABUABgAAAAMAAAAFABQABgAAAAMAAAAAABgABgAAAAMAAAAMAAsABgAAAAMAAAANAAoABgAAAAMAAAAOAAkABgAAAAMAAAAPAAgABgAAAAMAAAAQAAcABgAAAAMAAAALAAwABgAAAAMAAAACABMABgAAAAMAAAADABIABgAAAAMAAAAEABEABgAAAAMAAAAFABAABgAAAAMAAAAGAA8ABgAAAAMAAAAHAA4ABgAAAAMAAAAIAA0ABgAAAAMAAAAJAAwABgAAAAMAAAAPAAoABgAAAAMAAAAOAAsABgAAAAMAAAAKAAsABgAAAAMAAAALAAoABgAAAAMAAAABABQABgAAAAMAAAANAAgABgAAAAMAAAAOAAcABgAAAAMAAAAPAAYABgAAAAMAAAAQAAUABgAAAAMAAAARAAQABgAAAAMAAAASAAUABgAAAAMAAAASAAcABgAAAAMAAAATAAYABgAAAAMAAAAVAAMABgAAAAMAAAAWAAIABgAAAAMAAAAXAAEABgAAAAMAAAAXAAAABgAAAAMAAAARAAYABgAAAAMAAAATAAQABgAAAAMAAAARAAgABgAAAAMAAAAQAAkABgAAAAMAAAANAAcABgAAAAMAAAAOAAYABgAAAAMAAAAPAAUABgAAAAMAAAAQAAQABgAAAAMAAAARAAMABgAAAAMAAAASAAIABgAAAAMAAAATAAEABgAAAAMAAAAUAAAABgAAAAMAAAAVAAAABgAAAAMAAAASAAMABgAAAAMAAAATAAIABgAAAAMAAAAUAAEABgAAAAMAAAAWAP7/BgAAAAMAAAAVAP//BgAAAAMAAAAUAAUABgAAAAMAAAAVAAQABgAAAAMAAAAWAAMABgAAAAMAAAAXAAIABgAAAAMAAAAYAAEABgAAAAMAAAAYAAAABgAAAAMAAAAYAP//BgAAAAMAAAAYAP7/BgAAAAMAAAAYAPj/BgAAAAMAAAAXAPf/BgAAAAMAAAAWAPb/BgAAAAMAAAAVAPX/BgAAAAMAAAD//xoABgAAAAMAAAD8/xkABgAAAAMAAAD7/xkABgAAAAMAAAD7/xgABgAAAAMAAAD6/xgABgAAAAMAAAD5/xgABgAAAAMAAAD4/xcABgAAAAMAAAD3/xcABgAAAAMAAAD3/xYABgAAAAMAAAD2/xYABgAAAAMAAAD1/xUABgAAAAMAAAD+/xoABgAAAAMAAAD0/xUABgAAAAMAAAD0/xQABgAAAAMAAADz/xQABgAAAAMAAADy/xQABgAAAAMAAADy/xMABgAAAAMAAADx/xMABgAAAAMAAADx/xIABgAAAAMAAADw/xEABgAAAAMAAADu/xAABgAAAAMAAADu/w8ABgAAAAMAAADt/w4ABgAAAAMAAADs/w4ABgAAAAMAAADs/w0ABgAAAAMAAADr/w0ABgAAAAMAAADr/wwABgAAAAMAAADr/wsABgAAAAMAAADq/wsABgAAAAMAAADq/woABgAAAAMAAADp/woABgAAAAMAAADp/wkABgAAAAMAAADo/wkABgAAAAMAAADo/wgABgAAAAMAAADn/wgABgAAAAMAAADy/xIABgAAAAMAAADz/xMABgAAAAMAAADz/xUABgAAAAMAAAD0/xYABgAAAAMAAAD1/xYABgAAAAMAAAD4/xgABgAAAAMAAADq/wkABgAAAAMAAADo/wcABgAAAAMAAADn/wcABgAAAAMAAADn/wYABgAAAAMAAADm/wYABgAAAAMAAADm/wUABgAAAAMAAADl/wUABgAAAAMAAADl/wQABgAAAAMAAADk/wQABgAAAAMAAADk/wMABgAAAAMAAADj/wMABgAAAAMAAADj/wIABgAAAAMAAADj/wEABgAAAAMAAADk/wIABgAAAAMAAADl/wMABgAAAAMAAADn/wUABgAAAAMAAADm/wQABgAAAAMAAADm/wMABgAAAAMAAADl/wIABgAAAAMAAADn/wQABgAAAAMAAADo/wYABgAAAAMAAADm/wEABgAAAAMAAADm/wIABgAAAAMAAADm/wAABgAAAAMAAADl/wAABgAAAAMAAADk/wEABgAAAAMAAADm////BgAAAAMAAADn//7/BgAAAAMAAADo//3/BgAAAAMAAADp//z/BgAAAAMAAADq//v/BgAAAAMAAADr//r/BgAAAAMAAADs//n/BgAAAAMAAADs//j/BgAAAAMAAADt//f/BgAAAAMAAADu//b/BgAAAAMAAADv//X/BgAAAAMAAADw//T/BgAAAAMAAADx//P/BgAAAAMAAADy//L/BgAAAAMAAADz//H/BgAAAAMAAAD0//D/BgAAAAMAAAD1/+//BgAAAAMAAAD0//H/BgAAAAMAAADz//L/BgAAAAMAAADy//P/BgAAAAMAAADx//T/BgAAAAMAAADw//X/BgAAAAMAAADv//b/BgAAAAMAAADu//f/BgAAAAMAAADt//j/BgAAAAMAAADi/wMABgAAAAMAAADh/wMABgAAAAMAAADi/wIABgAAAAMAAADk/wAABgAAAAMAAADl////BgAAAAMAAADm//7/BgAAAAMAAADn//3/BgAAAAMAAADo//z/BgAAAAMAAADp//v/BgAAAAMAAADq//r/BgAAAAMAAADr//n/BgAAAAMAAADp//3/BgAAAAMAAADo//7/BgAAAAMAAADl/wEABgAAAAMAAADi/wQABgAAAAMAAADn////BgAAAAMAAADw//b/BgAAAAMAAADx//X/BgAAAAMAAADy//T/BgAAAAMAAADz//P/BgAAAAMAAAD0//L/BgAAAAMAAAD1//H/BgAAAAMAAAD2//D/BgAAAAMAAAD3/+//BgAAAAMAAAD4/+7/BgAAAAMAAAD5/+3/BgAAAAMAAAD7/+v/BgAAAAMAAAD8/+r/BgAAAAMAAAD9/+n/BgAAAAMAAAD+/+j/BgAAAAMAAAD6/+z/BgAAAAMAAAD//+f/BgAAAAMAAAAAAOb/BgAAAAMAAAABAOX/BgAAAAMAAAACAOX/BgAAAAMAAAD9/+j/BgAAAAMAAAD8/+n/BgAAAAMAAAD7/+r/BgAAAAMAAAD6/+v/BgAAAAMAAAD5/+z/BgAAAAMAAAD4/+z/BgAAAAMAAAD3/+3/BgAAAAMAAAD2/+7/BgAAAAMAAADw//P/BgAAAAMAAADv//T/BgAAAAMAAADx//L/BgAAAAMAAADy//H/BgAAAAMAAADz//D/BgAAAAMAAAD0/+//BgAAAAMAAAD5/+v/BgAAAAMAAAD6/+r/BgAAAAMAAAD+/+f/BgAAAAMAAAD//+b/BgAAAAMAAAACAOT/BgAAAAMAAAABAOb/BgAAAAMAAAADAOX/BgAAAAMAAAAEAOT/BgAAAAMAAAADAOT/BgAAAAMAAAD9/+f/BgAAAAMAAAD8/+j/BgAAAAMAAAD7/+n/BgAAAAMAAAD6/+n/BgAAAAMAAAD5/+r/BgAAAAMAAAD4/+r/BgAAAAMAAAD3/+v/BgAAAAMAAAD2/+z/BgAAAAMAAAD1/+z/BgAAAAMAAAD0/+3/BgAAAAMAAADz/+3/BgAAAAMAAADy/+7/BgAAAAMAAADx/+//BgAAAAMAAADw//D/BgAAAAMAAADv//H/BgAAAAMAAADv//L/BgAAAAMAAADu//P/BgAAAAMAAADt//T/BgAAAAMAAADt//X/BgAAAAMAAADs//b/BgAAAAMAAADr//f/BgAAAAMAAADr//j/BgAAAAMAAADq//n/BgAAAAMAAADs//f/BgAAAAMAAADu//X/BgAAAAMAAAD1/+7/BgAAAAMAAAD2/+3/BgAAAAMAAAD7/+j/BgAAAAMAAAD8/+f/BgAAAAMAAAD9/+b/BgAAAAMAAAD+/+X/BgAAAAMAAAD//+X/BgAAAAMAAAAAAOT/BgAAAAMAAAABAOP/BgAAAAMAAAACAOL/BgAAAAMAAAADAOL/BgAAAAMAAAACAOP/BgAAAAMAAAABAOT/BgAAAAMAAAAAAOX/BgAAAAMAAAD+/+b/BgAAAAMAAAD3/+z/BgAAAAMAAADz/+//BgAAAAMAAADy//D/BgAAAAMAAADx//H/BgAAAAMAAADw//L/BgAAAAMAAADs//X/BgAAAAMAAADr//X/BgAAAAMAAADq//b/BgAAAAMAAADp//f/BgAAAAMAAADs//T/BgAAAAMAAADt//P/BgAAAAMAAADu//L/BgAAAAMAAADw//H/BgAAAAMAAADx//D/BgAAAAMAAAD0/+z/BgAAAAMAAAD2/+v/BgAAAAMAAAD3/+r/BgAAAAMAAAD4/+n/BgAAAAMAAAD4/+j/BgAAAAMAAAD5/+j/BgAAAAMAAADz/+7/BgAAAAMAAADy/+//BgAAAAMAAAD2/+//BgAAAAMAAAD3/+7/BgAAAAMAAAD4/+3/BgAAAAMAAAD1//D/BgAAAAMAAAD4/+v/BgAAAAMAAADv//P/BgAAAAMAAADu//T/BgAAAAMAAAD0/+7/BgAAAAMAAAD1/+3/BgAAAAMAAAD5/+n/BgAAAAMAAAD6/+j/BgAAAAMAAAD7/+f/BgAAAAMAAAD8/+b/BgAAAAMAAAD9/+X/BgAAAAMAAAD+/+T/BgAAAAMAAAD//+P/BgAAAAMAAAAAAOL/BgAAAAMAAADq//j/BgAAAAMAAADt//b/BgAAAAMAAADp//j/BgAAAAMAAADp//n/BgAAAAMAAADo//r/BgAAAAMAAADo//v/BgAAAAMAAADn//z/BgAAAAMAAADm//z/BgAAAAMAAADm//3/BgAAAAMAAADl//7/BgAAAAMAAADk////BgAAAAMAAADp//r/BgAAAAMAAADl//3/BgAAAAMAAADq//f/BgAAAAMAAADr//b/BgAAAAMAAADo//j/BgAAAAMAAADn//n/BgAAAAMAAADm//r/BgAAAAMAAADl//v/BgAAAAMAAADk//z/BgAAAAMAAADj//3/BgAAAAMAAADj//7/BgAAAAMAAADi////BgAAAAMAAADi/wAABgAAAAMAAADi/wEABgAAAAMAAADj/wAABgAAAAMAAADn//v/BgAAAAMAAADk//7/BgAAAAMAAADj////BgAAAAMAAADo//n/BgAAAAMAAADn//r/BgAAAAMAAADm//v/BgAAAAMAAADl//z/BgAAAAMAAADk//3/BgAAAAMAAADj/wQABgAAAAMAAADj/wUABgAAAAMAAADk/wUABgAAAAMAAADk/wYABgAAAAMAAADl/wYABgAAAAMAAADl/wcABgAAAAMAAADm/wcABgAAAAMAAADm/wgABgAAAAMAAADn/wkABgAAAAMAAADo/woABgAAAAMAAADp/wsABgAAAAMAAADq/wwABgAAAAMAAADs/w8ABgAAAAMAAADt/w8ABgAAAAMAAADt/xAABgAAAAMAAADt/xEABgAAAAMAAADu/xEABgAAAAMAAADu/xIABgAAAAMAAADv/xIABgAAAAMAAADv/xMABgAAAAMAAADw/xMABgAAAAMAAADw/xQABgAAAAMAAADx/xQABgAAAAMAAADt/xIABgAAAAMAAADs/xEABgAAAAMAAADr/xEABgAAAAMAAADr/xAABgAAAAMAAADq/xAABgAAAAMAAADq/w8ABgAAAAMAAADq/w4ABgAAAAMAAADq/w0ABgAAAAMAAADp/w0ABgAAAAMAAADo/w0ABgAAAAMAAADo/wwABgAAAAMAAADn/wwABgAAAAMAAADn/wsABgAAAAMAAADn/woABgAAAAMAAADm/woABgAAAAMAAADm/wkABgAAAAMAAADl/wkABgAAAAMAAADk/wkABgAAAAMAAADk/wgABgAAAAMAAADj/wgABgAAAAMAAADo/wsABgAAAAMAAADp/wwABgAAAAMAAADr/w4ABgAAAAMAAADr/w8ABgAAAAMAAADs/xAABgAAAAMAAADv/xEABgAAAAMAAADw/xIABgAAAAMAAADl/wgABgAAAAMAAADj/wcABgAAAAMAAADi/wcABgAAAAMAAADi/wYABgAAAAMAAADh/wYABgAAAAMAAADh/wUABgAAAAMAAADi/wUABgAAAAMAAADj/wYABgAAAAMAAADk/wcABgAAAAMAAADm/wsABgAAAAMAAADl/woABgAAAAMAAADx/xUABgAAAAMAAADy/xUABgAAAAMAAADy/xYABgAAAAMAAADz/xYABgAAAAMAAADz/xcABgAAAAMAAAD0/xcABgAAAAMAAAD0/xgABgAAAAMAAAD1/xgABgAAAAMAAAD1/xkABgAAAAMAAAD2/xkABgAAAAMAAAD2/xoABgAAAAMAAAD3/xoABgAAAAMAAAD3/xsABgAAAAMAAAD4/xsABgAAAAMAAAD4/xwABgAAAAMAAAD5/xwABgAAAAMAAAD6/xwABgAAAAMAAAD6/x0ABgAAAAMAAAD7/x0ABgAAAAMAAAD7/x4ABgAAAAMAAAD8/x4ABgAAAAMAAAD8/x0ABgAAAAMAAAD7/xwABgAAAAMAAAD6/xsABgAAAAMAAAD5/xsABgAAAAMAAAD5/xoABgAAAAMAAAD4/xoABgAAAAMAAAD4/xkABgAAAAMAAAD3/xkABgAAAAMAAAD3/xgABgAAAAMAAAD2/xgABgAAAAMAAAD2/xcABgAAAAMAAAD1/xcABgAAAAMAAAD6/xoABgAAAAMAAAD7/xoABgAAAAMAAAD7/xsABgAAAAMAAAD8/xwABgAAAAMAAAD8/xsABgAAAAMAAAD6/xkABgAAAAMAAAD5/xkABgAAAAMAAAD8/xoABgAAAAMAAAD9/xoABgAAAAMAAAABABkABgAAAAMAAAACABgABgAAAAMAAAADABcABgAAAAMAAAAEABcABgAAAAMAAAD//xsABgAAAAMAAAAEABYABgAAAAMAAAD+/xsABgAAAAMAAAD9/xsABgAAAAMAAAAFABUABgAAAAMAAAAGABQABgAAAAMAAAAHABMABgAAAAMAAAAIABIABgAAAAMAAAAJABEABgAAAAMAAAAKABAABgAAAAMAAAALAA8ABgAAAAMAAAAMAA4ABgAAAAMAAAANAA0ABgAAAAMAAAAOAAwABgAAAAMAAAAGABUABgAAAAMAAAAHABQABgAAAAMAAAAIABMABgAAAAMAAAAJABIABgAAAAMAAAAKABEABgAAAAMAAAALABAABgAAAAMAAAAMAA8ABgAAAAMAAAANAA4ABgAAAAMAAAAOAA0ABgAAAAMAAAAPAAwABgAAAAMAAAADABgABgAAAAMAAAACABkABgAAAAMAAAD+/xwABgAAAAMAAAD9/x0ABgAAAAMAAAAQAAoABgAAAAMAAAAPAAsABgAAAAMAAAAQAAsABgAAAAMAAAD9/xwABgAAAAMAAAATAAcABgAAAAMAAAAUAAYABgAAAAMAAAASAAgABgAAAAMAAAARAAkABgAAAAMAAAAQAAwABgAAAAMAAAARAAsABgAAAAMAAAASAAoABgAAAAMAAAATAAkABgAAAAMAAAATAAgABgAAAAMAAAASAAkABgAAAAMAAAARAAoABgAAAAMAAAAUAAcABgAAAAMAAAAVAAYABgAAAAMAAAAWAAUABgAAAAMAAAAVAAUABgAAAAMAAAAWAAQABgAAAAMAAAAXAAMABgAAAAMAAAAYAAIABgAAAAMAAAAZAAEABgAAAAMAAAAaAAAABgAAAAMAAAAbAP//BgAAAAMAAAAcAP7/BgAAAAMAAAAbAP7/BgAAAAMAAAAcAP3/BgAAAAMAAAAbAP3/BgAAAAMAAAAaAP7/BgAAAAMAAAAZAP//BgAAAAMAAAAZAP7/BgAAAAMAAAAZAP3/BgAAAAMAAAAaAPz/BgAAAAMAAAAaAPv/BgAAAAMAAAAbAPr/BgAAAAMAAAAaAP3/BgAAAAMAAAAbAPz/BgAAAAMAAAAZAAAABgAAAAMAAAAaAP//BgAAAAMAAAAZAPz/BgAAAAMAAAAZAPv/BgAAAAMAAAAZAPr/BgAAAAMAAAAZAPn/BgAAAAMAAAAZAPj/BgAAAAMAAAAaAPr/BgAAAAMAAAAYAPf/BgAAAAMAAAAOAO7/BgAAAAMAAAAOAO3/BgAAAAMAAAANAO3/BgAAAAMAAAANAOz/BgAAAAMAAAAMAOz/BgAAAAMAAAAMAOv/BgAAAAMAAAALAOv/BgAAAAMAAAALAOr/BgAAAAMAAAALAOn/BgAAAAMAAAALAOj/BgAAAAMAAAAKAOj/BgAAAAMAAAAJAOj/BgAAAAMAAAAJAOf/BgAAAAMAAAAJAOb/BgAAAAMAAAAIAOb/BgAAAAMAAAAIAOX/BgAAAAMAAAAHAOX/BgAAAAMAAAAHAOT/BgAAAAMAAAAGAOT/BgAAAAMAAAAGAOP/BgAAAAMAAAAGAOX/BgAAAAMAAAAGAOb/BgAAAAMAAAAHAOb/BgAAAAMAAAAHAOf/BgAAAAMAAAAIAOf/BgAAAAMAAAAIAOj/BgAAAAMAAAAJAOn/BgAAAAMAAAAKAOn/BgAAAAMAAAAHAOj/BgAAAAMAAAAKAOr/BgAAAAMAAAAKAOv/BgAAAAMAAAAJAOr/BgAAAAMAAAAIAOn/BgAAAAMAAAAEAOX/BgAAAAMAAAAFAOX/BgAAAAMAAAAEAOP/BgAAAAMAAAADAOP/BgAAAAMAAAAAAOP/BgAAAAMAAAD//+T/BgAAAAMAAAAFAOT/BgAAAAMAAAAKAOf/BgAAAAMAAAAMAOn/BgAAAAMAAAAMAOr/BgAAAAMAAAANAOr/BgAAAAMAAAANAOv/BgAAAAMAAAAOAOv/BgAAAAMAAAAOAOz/BgAAAAMAAAAPAOz/BgAAAAMAAAAPAO3/BgAAAAMAAAAQAO3/BgAAAAMAAAAQAO7/BgAAAAMAAAARAO7/BgAAAAMAAAARAO//BgAAAAMAAAASAO//BgAAAAMAAAASAPD/BgAAAAMAAAATAPD/BgAAAAMAAAATAPH/BgAAAAMAAAAUAPH/BgAAAAMAAAAUAPL/BgAAAAMAAAAVAPL/BgAAAAMAAAAVAPP/BgAAAAMAAAAWAPP/BgAAAAMAAAARAPD/BgAAAAMAAAASAPH/BgAAAAMAAAATAPL/BgAAAAMAAAAUAPP/BgAAAAMAAAAVAPT/BgAAAAMAAAAWAPT/BgAAAAMAAAAWAPX/BgAAAAMAAAAQAO//BgAAAAMAAAAPAO7/BgAAAAMAAAAXAPX/BgAAAAMAAAAXAPb/BgAAAAMAAAAYAPb/BgAAAAMAAAAZAPf/BgAAAAMAAAAaAPj/BgAAAAMAAAAaAPn/BgAAAAMAAAAbAPn/BgAAAAMAAAAbAPv/BgAAAAMAAAAcAPv/BgAAAAMAAAAcAPz/BgAAAAMAAAAdAPz/BgAAAAMAAAAcAPr/BgAAAAMAAAAYAPX/BgAAAAMAAAAXAPT/BgAAAAMAAAAdAPv/BgAAAAMAAAAdAP3/BgAAAAMAAAAFABYABgAAAAMAAAAAAPL/BgAAAAMAAAD5//v/BgAAAAMAAAD6//r/BgAAAAMAAAD6//n/BgAAAAMAAAD7//n/BgAAAAMAAAD7//j/BgAAAAMAAAD8//j/BgAAAAMAAAD8//f/BgAAAAMAAAD9//f/BgAAAAMAAAD9//b/BgAAAAMAAAD+//b/BgAAAAMAAAD+//X/BgAAAAMAAAD///T/BgAAAAMAAAA=")
+tile_set = SubResource("TileSet_n7pon")
+
+[node name="RailRoad" type="StaticBody2D" parent="." unique_id=1308384166]
+collision_layer = 16
+collision_mask = 8
+
+[node name="DecorMapLayer" type="TileMapLayer" parent="RailRoad" unique_id=1976690718]
+texture_filter = 1
+position = Vector2(15, 0)
+tile_map_data = PackedByteArray("AAD9/wkAFQAAAAAAAAD+/wkAFQAAAAAAAAD//wkAFQAAAAAAAAAAAAkAFQAAAAAAAAABAAkAFQAAAAAAAAACAAkAFQAAAAAAAAADAAkAFQAAAAAAAAD8//b/FQAAAAAAAAD9//b/FQAAAAAAAAD+//b/FQAAAAAAAAD///b/FQAAAAAAAAAAAPb/FQAAAAAAAAABAPb/FQAAAAAAAAACAPb/FQAAAAAAAAAIAP3/FQABAAAAAAAIAP7/FQABAAAAAAAIAP//FQABAAAAAAAIAAAAFQABAAAAAAAIAAEAFQABAAAAAAAIAAIAFQABAAAAAAAIAAMAFQABAAAAAAAIAAQAFQABAAAAAAD2//z/FQABAAAAAAD2//3/FQABAAAAAAD2//7/FQABAAAAAAD2////FQABAAAAAAD2/wAAFQABAAAAAAD2/wEAFQABAAAAAAD2/wIAFQABAAAAAAD2/wMAFQABAAAAAAD2/wQAFQADAAEAAAD3/wUAFQADAAEAAAD4/wYAFQADAAEAAAD5/wcAFQADAAEAAAD6/wgAFQADAAEAAAD7/wkAFQADAAEAAAD3/wQAFQACAAEAAAD4/wUAFQACAAEAAAD5/wYAFQACAAEAAAD6/wcAFQACAAEAAAD7/wgAFQACAAEAAAD8/wkAFQAAAAAAAAAIAPz/FQABAAAAAAADAPf/FQADAAEAAAAEAPj/FQADAAEAAAAFAPn/FQADAAEAAAAGAPr/FQADAAEAAAAHAPv/FQADAAEAAAADAPb/FQACAAEAAAAEAPf/FQACAAEAAAAFAPj/FQACAAEAAAAGAPn/FQACAAEAAAAHAPr/FQACAAEAAAAIAPv/FQACAAEAAAAIAAUAFQABAAEAAAAHAAYAFQABAAEAAAAGAAcAFQABAAEAAAAFAAgAFQABAAEAAAAEAAkAFQABAAEAAAD3//v/FQABAAEAAAD4//r/FQABAAEAAAD5//n/FQABAAEAAAD6//j/FQABAAEAAAD7//f/FQABAAEAAAAEAAgAFQAAAAEAAAAFAAcAFQAAAAEAAAAGAAYAFQAAAAEAAAAHAAUAFQAAAAEAAAD2//v/FQAAAAEAAAD3//r/FQAAAAEAAAD4//n/FQAAAAEAAAD5//j/FQAAAAEAAAD6//f/FQAAAAEAAAD7//b/FQAAAAEAAAA=")
+tile_set = SubResource("TileSet_cl8jh")
+
+[node name="Stops" type="Node2D" parent="RailRoad" unique_id=1788846751]
+
+[node name="First" type="Node2D" parent="RailRoad/Stops" unique_id=2066443317]
+position = Vector2(-219, 0)
+
+[node name="Second" type="Node2D" parent="RailRoad/Stops" unique_id=248251238]
+position = Vector2(32, -135)
+
+[node name="Third" type="Node2D" parent="RailRoad/Stops" unique_id=1911392161]
+position = Vector2(263, -12)
+
+[node name="Forth" type="Node2D" parent="RailRoad/Stops" unique_id=92577823]
+position = Vector2(17, 132)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=618894530]
+offset = Vector2(24, 0)
+zoom = Vector2(3, 3)
+script = SubResource("GDScript_xbevc")
+
+[node name="UI" type="Control" parent="Camera2D" unique_id=169835476]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_panlr")
+
+[node name="UnitShopButton" type="TextureButton" parent="Camera2D/UI" unique_id=1175486528]
+z_index = 30
+texture_filter = 1
+layout_mode = 0
+offset_left = 17.0
+offset_top = 82.0
+offset_right = 49.0
+offset_bottom = 114.0
+texture_normal = ExtResource("5_y3tob")
+texture_pressed = ExtResource("5_ykpyq")
+
+[node name="UnitShopTexture" type="TextureRect" parent="Camera2D/UI" unique_id=1791409010]
+visible = false
+z_index = 80
+texture_filter = 1
+layout_mode = 0
+offset_left = -132.0
+offset_top = -104.0
+offset_right = 188.0
+offset_bottom = 77.0
+texture = ExtResource("7_y3tob")
+
+[node name="PanelContainer" type="PanelContainer" parent="Camera2D/UI/UnitShopTexture" unique_id=389928788]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 45.0
+offset_right = 241.0
+offset_bottom = 150.0
+
+[node name="HBoxContainer" type="GridContainer" parent="Camera2D/UI/UnitShopTexture/PanelContainer" unique_id=1548923963]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 3
+
+[node name="BasicUnitButton" type="TextureButton" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer" unique_id=815957082]
+z_index = 40
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("8_panlr")
+texture_pressed = ExtResource("9_gpftq")
+texture_hover = ExtResource("10_gpftq")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/BasicUnitButton" unique_id=1234494115]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -32.0
+offset_right = 46.0
+offset_bottom = -8.0
+theme_override_constants/separation = -4
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/BasicUnitButton/HBoxContainer" unique_id=1734845119]
+layout_mode = 2
+texture = ExtResource("30_py14k")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/BasicUnitButton/HBoxContainer/TextureRect" unique_id=2113906327]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 20.0
+offset_bottom = 31.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 5
+text = "x1"
+
+[node name="TextureRect2" type="TextureRect" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/BasicUnitButton/HBoxContainer" unique_id=1367072600]
+layout_mode = 2
+texture = ExtResource("31_u4x54")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/BasicUnitButton/HBoxContainer/TextureRect2" unique_id=2035610942]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 21.0
+offset_right = 21.0
+offset_bottom = 30.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 5
+text = "x0"
+
+[node name="SpawnerUnitButton" type="TextureButton" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer" unique_id=1202877293]
+z_index = 39
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("9_ls0c5")
+texture_pressed = ExtResource("12_6rqff")
+texture_hover = ExtResource("13_gpftq")
+
+[node name="UnitTypeChoice" type="TextureRect" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton" unique_id=820294905]
+visible = false
+z_index = 30
+layout_mode = 0
+offset_left = -114.0
+offset_top = -56.0
+offset_right = 166.0
+offset_bottom = 102.0
+texture = ExtResource("14_ncd3k")
+
+[node name="BlackoutRect" type="ColorRect" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/UnitTypeChoice" unique_id=1544579639]
+visible = false
+layout_mode = 0
+offset_left = -69.0
+offset_top = -29.0
+offset_right = 334.0
+offset_bottom = 202.0
+color = Color(0, 0, 0, 0.6431373)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/UnitTypeChoice" unique_id=1789270608]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 39.0
+offset_right = 245.0
+offset_bottom = 79.0
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 8
+text = "choose type of unit for spawner"
+horizontal_alignment = 1
+
+[node name="WorkerSpawnerChoice" type="TextureButton" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/UnitTypeChoice" unique_id=1732228204]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 94.0
+offset_right = 113.0
+offset_bottom = 134.0
+texture_normal = ExtResource("17_ipfi7")
+texture_pressed = ExtResource("18_aas1x")
+texture_hover = ExtResource("19_ncd3k")
+
+[node name="BrawlerSpawnChoice" type="TextureButton" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/UnitTypeChoice" unique_id=1806845660]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 94.0
+offset_right = 209.0
+offset_bottom = 134.0
+texture_normal = ExtResource("20_5ka73")
+texture_pressed = ExtResource("21_rfb1g")
+texture_hover = ExtResource("22_hl2tr")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton" unique_id=1484486504]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -31.0
+offset_right = 46.0
+offset_bottom = -7.0
+theme_override_constants/separation = -4
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/HBoxContainer" unique_id=846653468]
+layout_mode = 2
+texture = ExtResource("30_py14k")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/HBoxContainer/TextureRect" unique_id=2112017299]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 20.0
+offset_bottom = 31.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 5
+text = "x1"
+
+[node name="TextureRect2" type="TextureRect" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/HBoxContainer" unique_id=38828179]
+layout_mode = 2
+texture = ExtResource("31_u4x54")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/HBoxContainer/TextureRect2" unique_id=686684176]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 21.0
+offset_right = 21.0
+offset_bottom = 30.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 5
+text = "x3"
+
+[node name="TurretUnitButton" type="TextureButton" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer" unique_id=2054996931]
+z_index = 38
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("8_i06er")
+texture_pressed = ExtResource("15_gpftq")
+texture_hover = ExtResource("16_gpftq")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/TurretUnitButton" unique_id=891820028]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -32.0
+offset_right = 46.0
+offset_bottom = -8.0
+theme_override_constants/separation = -4
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/TurretUnitButton/HBoxContainer" unique_id=293564136]
+layout_mode = 2
+texture = ExtResource("30_py14k")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/TurretUnitButton/HBoxContainer/TextureRect" unique_id=413634279]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 20.0
+offset_bottom = 31.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 5
+text = "x3"
+
+[node name="TextureRect2" type="TextureRect" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/TurretUnitButton/HBoxContainer" unique_id=469276428]
+layout_mode = 2
+texture = ExtResource("31_u4x54")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/TurretUnitButton/HBoxContainer/TextureRect2" unique_id=1769853637]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 21.0
+offset_right = 21.0
+offset_bottom = 30.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 5
+text = "x2"
+
+[node name="WorkerSummon" type="TextureButton" parent="Camera2D/UI" unique_id=450703278]
+z_index = 30
+texture_filter = 1
+layout_mode = 0
+offset_left = 75.0
+offset_top = 76.0
+offset_right = 115.0
+offset_bottom = 116.0
+texture_normal = ExtResource("17_ipfi7")
+texture_pressed = ExtResource("18_aas1x")
+texture_hover = ExtResource("19_ncd3k")
+
+[node name="WorkerLabel" type="RichTextLabel" parent="Camera2D/UI/WorkerSummon" unique_id=1487350806]
+z_index = 30
+texture_filter = 1
+layout_mode = 0
+offset_left = 17.0
+offset_top = -14.0
+offset_right = 57.0
+offset_bottom = 26.0
+theme_override_colors/default_color = Color(0.69208795, 0.8540044, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 8
+text = "x0"
+
+[node name="BrawlerSummon" type="TextureButton" parent="Camera2D/UI" unique_id=1733129730]
+z_index = 30
+texture_filter = 1
+layout_mode = 0
+offset_left = 114.0
+offset_top = 76.0
+offset_right = 154.0
+offset_bottom = 116.0
+texture_normal = ExtResource("20_5ka73")
+texture_pressed = ExtResource("21_rfb1g")
+texture_hover = ExtResource("22_hl2tr")
+
+[node name="BrawlerLabel" type="RichTextLabel" parent="Camera2D/UI/BrawlerSummon" unique_id=2085160999]
+z_index = 30
+texture_filter = 1
+layout_mode = 0
+offset_left = 17.0
+offset_top = -14.0
+offset_right = 57.0
+offset_bottom = 26.0
+theme_override_colors/default_color = Color(0.69208795, 0.8540044, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 8
+text = "x0"
+
+[node name="ResChoice" type="PanelContainer" parent="Camera2D/UI" unique_id=1660510870]
+z_index = 20
+layout_mode = 0
+offset_left = -105.0
+offset_top = 81.0
+offset_right = -43.0
+offset_bottom = 115.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_u8nx2")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/UI/ResChoice" unique_id=24741950]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="CoalButton" type="TextureButton" parent="Camera2D/UI/ResChoice/HBoxContainer" unique_id=1878707017]
+z_index = 30
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+texture_normal = ExtResource("26_u8nx2")
+texture_pressed = ExtResource("27_0xxfq")
+
+[node name="CatnipButton" type="TextureButton" parent="Camera2D/UI/ResChoice/HBoxContainer" unique_id=2016387748]
+z_index = 30
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("28_py14k")
+texture_pressed = ExtResource("29_u4x54")
+
+[node name="PanelContainer" type="PanelContainer" parent="Camera2D/UI" unique_id=1360143112]
+layout_mode = 0
+offset_left = -168.0
+offset_top = -53.0
+offset_right = -144.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wpyee")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/UI/PanelContainer" unique_id=1063130003]
+layout_mode = 2
+
+[node name="CoalRect" type="TextureRect" parent="Camera2D/UI/PanelContainer/VBoxContainer" unique_id=815840728]
+z_index = 30
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("30_py14k")
+
+[node name="CoalLabel" type="RichTextLabel" parent="Camera2D/UI/PanelContainer/VBoxContainer/CoalRect" unique_id=547421727]
+z_index = 30
+texture_filter = 1
+layout_mode = 0
+offset_left = 19.0
+offset_top = -5.0
+offset_right = 59.0
+offset_bottom = 35.0
+theme_override_colors/default_color = Color(0.69208795, 0.8540044, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 6
+text = "x0"
+
+[node name="CatnipRect" type="TextureRect" parent="Camera2D/UI/PanelContainer/VBoxContainer" unique_id=156272284]
+z_index = 30
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("31_u4x54")
+
+[node name="CatnipLabel" type="RichTextLabel" parent="Camera2D/UI/PanelContainer/VBoxContainer/CatnipRect" unique_id=1177537003]
+z_index = 30
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_top = -3.0
+offset_right = 60.0
+offset_bottom = 37.0
+theme_override_colors/default_color = Color(0.69208795, 0.8540044, 1, 1)
+theme_override_fonts/normal_font = ExtResource("20_aas1x")
+theme_override_font_sizes/normal_font_size = 6
+text = "x0
+"
+
+[node name="Refuse" type="AudioStreamPlayer" parent="Camera2D/UI" unique_id=1091214553]
+stream = ExtResource("32_u4x54")
+
+[node name="SignButton" type="TextureButton" parent="Camera2D/UI" unique_id=1415039078]
+z_index = 50
+layout_mode = 0
+offset_left = 152.0
+offset_top = -3.0
+offset_right = 216.0
+offset_bottom = 111.0
+texture_normal = ExtResource("33_k3cj7")
+texture_pressed = ExtResource("34_t0plt")
+
+[node name="HornButton" type="TextureButton" parent="Camera2D/UI" unique_id=1880384863]
+z_index = 50
+layout_mode = 0
+offset_left = 130.0
+offset_top = -112.0
+offset_right = 194.0
+offset_bottom = 2.0
+texture_normal = ExtResource("35_ft2yw")
+texture_pressed = ExtResource("36_3g7h2")
+
+[node name="Time" type="Label" parent="Camera2D/UI" unique_id=679486551]
+z_index = 15
+texture_filter = 1
+layout_mode = 0
+offset_left = -17.0
+offset_top = -104.0
+offset_right = 97.0
+offset_bottom = -77.0
+theme_override_fonts/font = ExtResource("20_aas1x")
+theme_override_font_sizes/font_size = 16
+script = SubResource("GDScript_ft2yw")
+
+[node name="RollingStock" type="Path2D" parent="." unique_id=1803882327]
+curve = SubResource("Curve2D_5ka73")
+
+[node name="WagonHead" parent="RollingStock" unique_id=1516712340 instance=ExtResource("32_py14k")]
+position = Vector2(32, -127)
+
+[node name="Wagon" parent="RollingStock" unique_id=1378678066 instance=ExtResource("5_cl8jh")]
+position = Vector2(11.890457, -126.3582)
+rotation = -0.031904064
+progress = 1131.1251
+
+[node name="Borders" type="Node2D" parent="." unique_id=468741808]
+
+[node name="up" type="StaticBody2D" parent="Borders" unique_id=1278360408]
+position = Vector2(-46, -268)
+rotation = 1.5707964
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/up" unique_id=306647551]
+position = Vector2(0, -14.5)
+shape = SubResource("RectangleShape2D_cl8jh")
+
+[node name="down" type="StaticBody2D" parent="Borders" unique_id=1273086213]
+position = Vector2(-72, 273)
+rotation = 1.5707964
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/down" unique_id=967744951]
+position = Vector2(0, -83.25)
+shape = SubResource("RectangleShape2D_cl8jh")
+
+[node name="left" type="StaticBody2D" parent="Borders" unique_id=1471943622]
+position = Vector2(-328, 2)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/left" unique_id=2110356659]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_xbevc")
+
+[node name="right" type="StaticBody2D" parent="Borders" unique_id=2068825595]
+position = Vector2(381, 2)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/right" unique_id=1113736842]
+shape = SubResource("RectangleShape2D_xbevc")
+
+[node name="MousePhantoms" type="Node2D" parent="." unique_id=815946386]
+
+[node name="WorkerSprite" type="Sprite2D" parent="MousePhantoms" unique_id=1772785720]
+visible = false
+modulate = Color(1, 1, 1, 0.2509804)
+z_index = 12
+texture = ExtResource("28_5ka73")
+hframes = 8
+vframes = 4
+
+[node name="BrawlerSprite" type="Sprite2D" parent="MousePhantoms" unique_id=929338013]
+visible = false
+modulate = Color(1, 1, 1, 0.2509804)
+z_index = 12
+texture = ExtResource("29_rfb1g")
+hframes = 8
+vframes = 4
+
+[node name="EnemySpawnManager" type="Node" parent="." unique_id=1035663182]
+script = SubResource("GDScript_hl2tr")
+
+[node name="SpawnSpot01" type="StaticBody2D" parent="EnemySpawnManager" unique_id=882189553]
+visible = false
+position = Vector2(33, -9)
+collision_layer = 128
+collision_mask = 0
+script = SubResource("GDScript_rfb1g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySpawnManager/SpawnSpot01" unique_id=1166023743]
+visible = false
+shape = SubResource("CircleShape2D_rfb1g")
+
+[node name="SpawnSpot02" type="StaticBody2D" parent="EnemySpawnManager" unique_id=349329358]
+visible = false
+position = Vector2(-258, -178)
+collision_layer = 128
+collision_mask = 0
+script = SubResource("GDScript_eu4vn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySpawnManager/SpawnSpot02" unique_id=1183135480]
+shape = SubResource("CircleShape2D_rfb1g")
+
+[node name="SpawnSpot03" type="StaticBody2D" parent="EnemySpawnManager" unique_id=2078410819]
+visible = false
+position = Vector2(248, -168)
+collision_layer = 128
+collision_mask = 0
+script = SubResource("GDScript_47vc8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySpawnManager/SpawnSpot03" unique_id=1327887930]
+shape = SubResource("CircleShape2D_rfb1g")
+
+[node name="SpawnSpot04" type="StaticBody2D" parent="EnemySpawnManager" unique_id=2077857672]
+visible = false
+position = Vector2(257, 174)
+collision_layer = 128
+collision_mask = 0
+script = SubResource("GDScript_u8nx2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySpawnManager/SpawnSpot04" unique_id=2069914114]
+shape = SubResource("CircleShape2D_rfb1g")
+
+[node name="SpawnSpot05" type="StaticBody2D" parent="EnemySpawnManager" unique_id=1635466399]
+visible = false
+position = Vector2(-233, 175)
+collision_layer = 128
+collision_mask = 0
+script = SubResource("GDScript_0xxfq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySpawnManager/SpawnSpot05" unique_id=1905525214]
+visible = false
+shape = SubResource("CircleShape2D_rfb1g")
+
+[node name="ResSpawnManager" type="Node" parent="." unique_id=1761265439]
+script = SubResource("GDScript_py14k")
+
+[connection signal="pressed" from="Camera2D/UI/UnitShopButton" to="Camera2D/UI" method="_on_unit_shop_button_pressed"]
+[connection signal="pressed" from="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/BasicUnitButton" to="Camera2D/UI" method="_on_basic_unit_button_pressed"]
+[connection signal="pressed" from="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton" to="Camera2D/UI" method="_on_spawner_unit_button_pressed"]
+[connection signal="pressed" from="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/UnitTypeChoice/WorkerSpawnerChoice" to="Camera2D/UI" method="_on_worker_spawner_choice_pressed"]
+[connection signal="pressed" from="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/SpawnerUnitButton/UnitTypeChoice/BrawlerSpawnChoice" to="Camera2D/UI" method="_on_brawler_spawn_choice_pressed"]
+[connection signal="pressed" from="Camera2D/UI/UnitShopTexture/PanelContainer/HBoxContainer/TurretUnitButton" to="Camera2D/UI" method="_on_turret_unit_button_pressed"]
+[connection signal="pressed" from="Camera2D/UI/WorkerSummon" to="Camera2D/UI" method="_on_worker_summon_pressed"]
+[connection signal="pressed" from="Camera2D/UI/BrawlerSummon" to="Camera2D/UI" method="_on_brawler_summon_pressed"]
+[connection signal="pressed" from="Camera2D/UI/ResChoice/HBoxContainer/CoalButton" to="Camera2D/UI" method="_on_coal_button_pressed"]
+[connection signal="pressed" from="Camera2D/UI/ResChoice/HBoxContainer/CatnipButton" to="Camera2D/UI" method="_on_catnip_button_pressed"]
+[connection signal="pressed" from="Camera2D/UI/SignButton" to="Camera2D/UI" method="_on_sign_button_pressed"]
+[connection signal="pressed" from="Camera2D/UI/HornButton" to="Camera2D/UI" method="_on_horn_button_pressed"]
+
+[editable path="RollingStock/WagonHead"]

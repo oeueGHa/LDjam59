@@ -1,0 +1,322 @@
+[gd_scene format=3 uid="uid://dvjvlf5c7kjdh"]
+
+[ext_resource type="Texture2D" uid="uid://drge2e5cfrqv0" path="res://objects/Units/worker/WorkerSpriteSheet.png" id="1_5ehwp"]
+
+[sub_resource type="GDScript" id="GDScript_5ehwp"]
+script/source = "extends CharacterBody2D
+## signals
+signal worker_is_full
+signal unit_is_freed
+## enums
+## consts
+## exports
+@export var hp := 1.
+#@export var capacity_cap := 3.
+@export_category(\"Locomotion Params\")
+@export var max_speed := 35.
+@export var max_steer_force := 10.
+@export var time_factor := .1
+@export_subgroup(\"Wander Params\")
+@export var angle_offset : float = 30 # Keep it small for consistent movement
+@export var circle_distance = 100 # How far ahead to place the circle
+@export var circle_radius = 30 # big radius > big force
+@export var target_angle = 0
+@export_category(\"Gathering Params\")
+@export var gather_speed := 1.
+@export var gather_amount_rate := .5
+## public vars
+var target: Node2D
+var gathered_res := {
+	\"coal\": 0.,
+	\"catnip\": 0.
+}
+var capacity_cap := 1.
+var capacity := capacity_cap
+## private vars
+var _cur_vein: StaticBody2D
+## onready vars
+@onready var _gather_timer := $GatherTimer
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	target = self
+	_gather_timer.wait_time = gather_speed
+	$GatherArea/GatherCollShape.shape.radius = 5.
+	connect(\"worker_is_full\", Callable(self, \"_on_worker_is_full\"), CONNECT_ONE_SHOT)
+	connect(\"unit_is_freed\", Callable(Globals.baza, \"_on_unit_is_freed\"))
+
+
+func _physics_process(delta: float) -> void:
+	if target == null: target = self
+	if target == self: velocity += wander() * delta
+	else: if is_instance_valid(target): velocity += arrival() * delta
+	
+	if hp <= 0:
+		$CollisionShape2D.call_deferred(\"set_disabled\", true)
+		$AnimatedSprite2D.play(\"death\")
+		await get_tree().create_timer(.5).timeout
+		queue_free()
+	
+	move_and_slide()
+	_check_capacity()
+
+
+##### PUBLIC METHODS #####
+func arrival() -> Vector2:
+	#print(\"arrival\")
+	var target_pos := target.global_position
+	
+	# Desired velocity towards the target(from current position)
+	var desired_velocity = (target_pos - position).normalized() * max_speed
+
+	var distance = (target_pos - position).length()
+	
+	# max_speed is the slowing radius
+	var speed = min(distance, max_speed)#'deceleration' compared to max speed
+	desired_velocity = desired_velocity.normalized() * speed
+	if speed < 0.01 * max_speed:#stop if very slow (1% of max_speed)
+		desired_velocity = Vector2.ZERO
+
+	# Calclate steering force
+	var steering = ((desired_velocity - velocity)/time_factor).limit_length(max_steer_force)
+	return steering
+
+
+func wander() -> Vector2:
+	#print(\"wander\")
+	# Method 2: 'circle method'
+
+	# Update target position on the circumference
+	var angle_change = deg_to_rad(randf_range(-angle_offset, angle_offset))
+	target_angle += angle_change
+
+	# Calculate the (relative) position of the circle
+	var circle_center = velocity.normalized() * circle_distance
+
+	# Vector pointing from the circle center to the updated target
+	var displacement = Vector2. from_angle(target_angle) * circle_radius
+
+	# Vector pointing to the target
+	var steering = circle_center + displacement
+	return (steering/time_factor).limit_length(max_steer_force)# Scale the force
+
+
+##### PRIVATE METHODS #####
+func _check_capacity() -> void:
+	if capacity <= 0.001:
+		worker_is_full.emit()
+
+
+func _on_gather_area_body_entered(body: Node2D) -> void:
+	if body.has_meta(\"ResType\") and body.get_meta(\"ResType\") == Globals.cur_res_type:
+		$DetectionArea/CollisionShape2D.call_deferred(\"set_disabled\", true)
+		_gather_timer.start()
+		_cur_vein = body
+	#if self.capacity <= 0 and body.has_meta(\"WagonType\"):
+		#Globals.res_dict[\"coal\"] += gathered_res[\"coal\"]
+		#Globals.res_dict[\"catnip\"] += gathered_res[\"catnip\"]
+		#unit_is_freed.emit()
+		#print(\"death tut workera\")
+		#queue_free()
+
+
+func _on_gather_timer_timeout() -> void:
+	#if self.capacity <= 0.: worker_is_full.emit()
+	if _cur_vein.get_meta(\"ResType\") == Globals.cur_res_type:
+		if not self.capacity <= 0:
+			if is_instance_valid(_cur_vein):
+				$AnimatedSprite2D.play(\"gather\")
+				#print(\"in_vein_last: \", _cur_vein.capacity)
+				_cur_vein.capacity -= gather_amount_rate
+				#print(\"in_vein_last: \", _cur_vein.capacity)
+				self.capacity -= gather_amount_rate
+				gathered_res[Globals.cur_res_type] += gather_amount_rate
+				if _cur_vein.capacity == 0.:
+					_cur_vein.vein_is_empty.emit()
+					_gather_timer.stop()
+
+
+func _on_gather_area_body_exited(_body: Node2D) -> void:
+	#if self.capacity <= 0.: worker_is_full.emit()
+	_gather_timer.stop()
+	if not self.capacity <= 0:
+		target = self
+	$DetectionArea/CollisionShape2D.call_deferred(\"set_disabled\", false)
+	await get_tree().create_timer(.8).timeout
+	$AnimatedSprite2D.play(\"walking\")
+
+
+func _on_detection_area_body_entered(body: Node2D) -> void:
+	#if self.capacity <= 0.: worker_is_full.emit()
+	if not self.capacity <= 0:
+		if body.has_meta(\"ResType\") and body.get_meta(\"ResType\") == Globals.cur_res_type:
+			if body.global_position < self.global_position:
+				$AnimatedSprite2D.flip_h = true
+			elif body.global_position > self.global_position:
+				$AnimatedSprite2D.flip_h = false
+			target = body
+			$DetectionArea/CollisionShape2D.call_deferred(\"set_disabled\", true)
+
+
+func _on_worker_is_full() -> void:
+	#target = Globals.baza.get_node(\"RailRoad/Stops\").get_child(randi_range(0, 3))
+	#$GatherArea/GatherCollShape.shape.radius = 35.
+	Globals.res_dict[\"coal\"] += gathered_res[\"coal\"]
+	Globals.res_dict[\"catnip\"] += gathered_res[\"catnip\"]
+	unit_is_freed.emit()
+	queue_free()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7bieh"]
+size = Vector2(8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bieh"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(0, 96, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81hri"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(16, 96, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k56k"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(0, 64, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8d1i"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(16, 64, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sqjj"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xm2q1"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(16, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2q7x"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(32, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtxb7"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(48, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwdyc"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1wod"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3f5q"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6p0m"]
+atlas = ExtResource("1_5ehwp")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q1qna"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bieh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81hri")
+}],
+"loop": false,
+"name": &"death",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1k56k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8d1i")
+}],
+"loop": true,
+"name": &"gather",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1sqjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xm2q1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2q7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtxb7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwdyc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1wod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3f5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p6p0m")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7bieh"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_81hri"]
+radius = 59.03389
+
+[node name="WorkerUnit" type="CharacterBody2D" unique_id=423455197]
+z_index = 6
+collision_layer = 256
+collision_mask = 5
+script = SubResource("GDScript_5ehwp")
+max_speed = 220.0
+metadata/UnitType = &"worker"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1372156591]
+shape = SubResource("RectangleShape2D_7bieh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1240923105]
+position = Vector2(0, -8)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_q1qna")
+animation = &"walking"
+autoplay = "walking"
+
+[node name="GatherArea" type="Area2D" parent="." unique_id=2119873298]
+collision_layer = 8
+collision_mask = 5
+
+[node name="GatherCollShape" type="CollisionShape2D" parent="GatherArea" unique_id=1586421020]
+shape = SubResource("CircleShape2D_7bieh")
+
+[node name="GatherTimer" type="Timer" parent="." unique_id=1309342521]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1876796754]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=2050968013]
+shape = SubResource("CircleShape2D_81hri")
+
+[connection signal="body_entered" from="GatherArea" to="." method="_on_gather_area_body_entered"]
+[connection signal="body_exited" from="GatherArea" to="." method="_on_gather_area_body_exited"]
+[connection signal="timeout" from="GatherTimer" to="." method="_on_gather_timer_timeout"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]

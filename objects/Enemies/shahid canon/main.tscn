@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://d4caw78jbw65e"]
+
+[ext_resource type="Texture2D" uid="uid://b1at5b1su00i" path="res://objects/Enemies/shahid canon/SlingshotSheet.png" id="1_e4hnv"]
+
+[sub_resource type="GDScript" id="GDScript_e4hnv"]
+script/source = "extends StaticBody2D
+## enums
+## consts
+const SHAHID = preload(\"uid://de1yhhph76fv7\")
+## exports
+## public vars
+## private vars
+#var shahid_count := 0
+#var max_shahid := 5
+var spawn_cd := 0.
+var spawn_freq := 1.8
+## onready vars
+@onready var sprite_2d: Sprite2D = $Sprite2D
+# \"obj_\" for node references;
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	if global_position.x > 150:
+		sprite_2d.flip_h = true
+		$ShagidSpawnPos.position.x = -26
+
+
+func _physics_process(delta: float) -> void:
+	if spawn_cd < 0:
+		spawn_cd = spawn_freq
+		$AnimationPlayer.play(\"shahid_launch\")
+	spawn_cd -= delta
+##### PUBLIC METHODS #####
+##### PRIVATE METHODS #####
+func _shahid_spawn() -> void:
+	var shahid = SHAHID.instantiate()
+	Globals.baza.call_deferred(\"add_child\", shahid)
+	shahid.global_position = $ShagidSpawnPos.global_position
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lmd57"]
+size = Vector2(20, 26)
+
+[sub_resource type="Animation" id="Animation_e4hnv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_movsp"]
+resource_name = "shahid_launch"
+length = 0.65
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.43333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_shahid_spawn"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0p0oy"]
+_data = {
+&"RESET": SubResource("Animation_e4hnv"),
+&"shahid_launch": SubResource("Animation_movsp")
+}
+
+[node name="Slingshot" type="StaticBody2D" unique_id=966897397]
+z_index = 6
+script = SubResource("GDScript_e4hnv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=805230458]
+position = Vector2(0, 27)
+shape = SubResource("RectangleShape2D_lmd57")
+
+[node name="ShagidSpawnPos" type="Node2D" parent="." unique_id=700285449]
+position = Vector2(26, -18)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=149464107]
+texture = ExtResource("1_e4hnv")
+hframes = 4
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1872416639]
+libraries/ = SubResource("AnimationLibrary_0p0oy")

@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://byrtgkusti1uo"]
+
+[ext_resource type="Texture2D" uid="uid://c56yr7f4opvtn" path="res://objects/Units/commandos/CommandosSpriteSheet.png" id="1_0nnnn"]
+[ext_resource type="AudioStream" uid="uid://db53jg22la4t8" path="res://assets/sounds/commandos_roar.wav" id="2_qle21"]
+
+[sub_resource type="GDScript" id="GDScript_5ehwp"]
+script/source = "extends CharacterBody2D
+## signals
+signal unit_is_freed
+## enums
+## consts
+## exports
+@export var hp := 13.
+@export_category(\"Locomotion Params\")
+@export var max_speed := 35.
+@export var max_steer_force := 10.
+@export var time_factor := .1
+@export_subgroup(\"Wander Params\")
+@export var angle_offset : float = 30 # Keep it small for consistent movement
+@export var circle_distance = 100 # How far ahead to place the circle
+@export var circle_radius = 30 # big radius > big force
+@export var target_angle = 0
+## public vars
+var target: Node2D
+## private vars
+## onready vars
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	target = self
+	connect(\"unit_is_freed\", Callable(Globals.baza, \"_on_unit_is_freed\"))
+
+
+func _physics_process(delta: float) -> void:
+	if target == null: target = self
+	if target == self: velocity += wander() * delta
+	else: velocity = Vector2.ZERO
+	#if is_instance_valid(target): velocity += arrival() * delta
+	
+	if hp <= 0:
+		$CollisionShape2D.call_deferred(\"set_disabled\", true)
+		$AnimationPlayer.play(\"death\")
+		await get_tree().create_timer(1.2).timeout
+		queue_free()
+	
+	move_and_slide()
+
+
+##### PUBLIC METHODS #####
+#func arrival() -> Vector2:
+	##print(\"arrival\")
+	#var target_pos := target.global_position
+	#
+	## Desired velocity towards the target(from current position)
+	#var desired_velocity = (target_pos - position).normalized() * max_speed
+#
+	#var distance = (target_pos - position).length()
+	#
+	## max_speed is the slowing radius
+	#var speed = min(distance, max_speed)#'deceleration' compared to max speed
+	#desired_velocity = desired_velocity.normalized() * speed
+	#if speed < 0.01 * max_speed:#stop if very slow (1% of max_speed)
+		#desired_velocity = Vector2.ZERO
+#
+	## Calclate steering force
+	#var steering = ((desired_velocity - velocity)/time_factor).limit_length(max_steer_force)
+	#return steering
+
+
+func wander() -> Vector2:
+	#print(\"wander\")
+	# Method 2: 'circle method'
+
+	# Update target position on the circumference
+	var angle_change = deg_to_rad(randf_range(-angle_offset, angle_offset))
+	target_angle += angle_change
+
+	# Calculate the (relative) position of the circle
+	var circle_center = velocity.normalized() * circle_distance
+
+	# Vector pointing from the circle center to the updated target
+	var displacement = Vector2. from_angle(target_angle) * circle_radius
+
+	# Vector pointing to the target
+	var steering = circle_center + displacement
+	return (steering/time_factor).limit_length(max_steer_force)# Scale the force
+
+
+##### PRIVATE METHODS #####
+func _on_detection_area_body_entered(body: Node2D) -> void:
+	if body.global_position.x < self.global_position.x:
+		$Sprite2D.flip_h = true
+	elif body.global_position.x > self.global_position.x:
+		$Sprite2D.flip_h = false
+	target = body
+	#await get_tree().create_timer(.8).timeout
+	$AnimationPlayer.play(\"bait\")
+func _on_detection_area_body_exited(_body: Node2D) -> void:
+	target = self
+	#await get_tree().create_timer(.8).timeout
+	$AnimationPlayer.play(\"walk\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7bieh"]
+size = Vector2(8, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7bieh"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_81hri"]
+radius = 200.0
+
+[sub_resource type="Animation" id="Animation_0nnnn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+
+[sub_resource type="Animation" id="Animation_cini1"]
+resource_name = "bait"
+length = 1.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 18, 17, 18, 17, 18, 19]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CommandosRoar:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="Animation" id="Animation_vapkv"]
+resource_name = "death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 16, 26, 27]
+}
+
+[sub_resource type="Animation" id="Animation_qle21"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_2wday"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2wday"]
+_data = {
+&"RESET": SubResource("Animation_0nnnn"),
+&"bait": SubResource("Animation_cini1"),
+&"death": SubResource("Animation_vapkv"),
+&"idle": SubResource("Animation_qle21"),
+&"walk": SubResource("Animation_2wday")
+}
+
+[node name="CommandosUnit" type="CharacterBody2D" unique_id=423455197]
+collision_layer = 8
+collision_mask = 7
+script = SubResource("GDScript_5ehwp")
+max_speed = 55.0
+metadata/UnitType = &"commandos"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1372156591]
+shape = SubResource("RectangleShape2D_7bieh")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=2119873298]
+collision_layer = 0
+collision_mask = 2
+
+[node name="GatherCollShape" type="CollisionShape2D" parent="AttackArea" unique_id=1586421020]
+shape = SubResource("CircleShape2D_7bieh")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1876796754]
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=2050968013]
+shape = SubResource("CircleShape2D_81hri")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=768433922]
+position = Vector2(0, -12)
+texture = ExtResource("1_0nnnn")
+hframes = 8
+vframes = 4
+frame = 9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1413249229]
+libraries/ = SubResource("AnimationLibrary_2wday")
+
+[node name="CommandosRoar" type="AudioStreamPlayer" parent="." unique_id=1041762147]
+stream = ExtResource("2_qle21")
+
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

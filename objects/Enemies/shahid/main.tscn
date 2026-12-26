@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://de1yhhph76fv7"]
+
+[ext_resource type="Texture2D" uid="uid://cm0d7462j8his" path="res://objects/Enemies/shahid/ShahidSpriteSheep.png" id="1_81axo"]
+[ext_resource type="Texture2D" uid="uid://dwsvbcx331jdw" path="res://assets/explode.png" id="2_3pno1"]
+[ext_resource type="AudioStream" uid="uid://bn74fffihdprs" path="res://assets/sounds/explode1.wav" id="2_awvs0"]
+
+[sub_resource type="GDScript" id="GDScript_x3ayf"]
+script/source = "extends CharacterBody2D
+
+
+var _target: Node2D
+var _speed := 50.
+var max_steer_force := 35.
+var _rand_target_choose: int
+var _units_arr: Array
+
+func _ready() -> void:
+	call_deferred(\"_target_pick\")
+
+
+func _physics_process(delta: float) -> void:
+	call_deferred(\"_take_dir\", delta)
+
+
+func _target_pick() -> void:
+	_rand_target_choose = randi() % 20
+	if _rand_target_choose <= 9:
+		var wagons_count = Globals.baza.get_node(\"RollingStock\").get_child_count()
+		var rand_wagon = randi_range(0, wagons_count-1)
+		_target = Globals.baza.get_node(\"RollingStock\").get_child(rand_wagon)
+	elif _rand_target_choose > 9:
+		for unit:Variant in Globals.baza.get_children():
+			if unit.has_meta(\"UnitType\"):
+				if unit.get_meta(\"UnitType\") != \"worker\":
+					_units_arr.append(unit)
+					_target = _units_arr[randi_range(0, _units_arr.size()-1)]
+			else:
+				_target = Globals.baza.get_node(\"RollingStock/WagonHead/StaticBody2D\")
+
+
+func _take_dir(delta) -> void:
+	if is_instance_valid(_target):
+		var desired_velocity = (_target.global_position - global_position).normalized() * _speed
+		var steering = (desired_velocity - velocity).limit_length(max_steer_force)
+		var _coll = move_and_collide(steering * delta)
+	else:
+		_target = Globals.baza.get_node(\"RollingStock/WagonHead/StaticBody2D\")
+
+
+func _on_boom_area_body_entered(body: Node2D) -> void:
+	if body.has_meta(\"UnitType\"):
+		match body.get_meta(\"UnitType\"):
+			#\"worker\": body.hp -= 1.
+			\"brawler\": 
+				var death_odds = randi() % 20
+				if death_odds <= 14: body.hp -= 1.
+				elif death_odds > 14: body.PTSD_activated()
+			\"commandos\": body.hp -= 1.
+	if body.has_meta(\"WagonType\"):
+		Globals.baza.get_node(\"RollingStock/WagonHead\").get_damage()
+		body.get_parent().get_damage()
+	if body.has_meta(\"Bullet\"):
+		body.queue_free()
+	if not $ExplodeSound.playing:
+		$ExplodeSound.play()
+	$AnimationPlayer.play(\"boom\")
+	await $AnimationPlayer.animation_finished
+	queue_free()
+
+
+func _on_boom_area_area_entered(area: Area2D) -> void:
+	_target = area.get_parent()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xepf0"]
+size = Vector2(8, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wy05m"]
+radius = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awvs0"]
+atlas = ExtResource("1_81axo")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3pno1"]
+atlas = ExtResource("1_81axo")
+region = Rect2(16, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oocc2"]
+atlas = ExtResource("1_81axo")
+region = Rect2(32, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_172ud"]
+atlas = ExtResource("1_81axo")
+region = Rect2(48, 32, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mh7ed"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awvs0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3pno1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oocc2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_172ud")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="Animation" id="Animation_oocc2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplodeVFX:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ExplodeVFX:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_172ud"]
+resource_name = "boom"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplodeVFX:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.16666669, 0.23333335, 0.33333337, 0.39999998),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 5, 4, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ExplodeVFX:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mh7ed"]
+_data = {
+&"RESET": SubResource("Animation_oocc2"),
+&"boom": SubResource("Animation_172ud")
+}
+
+[node name="Shahid" type="CharacterBody2D" unique_id=1465419938]
+z_index = 5
+collision_layer = 2
+collision_mask = 11
+script = SubResource("GDScript_x3ayf")
+metadata/EnemyType = &"shahid"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1588989418]
+shape = SubResource("RectangleShape2D_xepf0")
+
+[node name="BoomArea" type="Area2D" parent="." unique_id=1943814401]
+collision_layer = 0
+collision_mask = 105
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoomArea" unique_id=709236878]
+shape = SubResource("CircleShape2D_wy05m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=297057901]
+position = Vector2(0, -8)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_mh7ed")
+autoplay = "default"
+frame_progress = 0.26711637
+
+[node name="ExplodeVFX" type="Sprite2D" parent="." unique_id=1437304086]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_3pno1")
+hframes = 5
+vframes = 2
+
+[node name="ExplodeSound" type="AudioStreamPlayer" parent="." unique_id=1696586903]
+stream = ExtResource("2_awvs0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1915198171]
+libraries/ = SubResource("AnimationLibrary_mh7ed")
+
+[connection signal="area_entered" from="BoomArea" to="." method="_on_boom_area_area_entered"]
+[connection signal="body_entered" from="BoomArea" to="." method="_on_boom_area_body_entered"]

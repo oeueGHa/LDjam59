@@ -1,0 +1,338 @@
+[gd_scene format=3 uid="uid://bqx7804uo3ktr"]
+
+[ext_resource type="Texture2D" uid="uid://nl50onqyf82" path="res://objects/Wagons/engineer wagon/engineer_wagon.png" id="1_8sxm2"]
+[ext_resource type="Texture2D" uid="uid://b8uk6xq0j2uix" path="res://objects/Wagons/engineer wagon/turret.png" id="3_4t7ks"]
+[ext_resource type="Texture2D" uid="uid://cvbse0u2bex73" path="res://assets/ui/progress_bar_background.png" id="3_8sxm2"]
+[ext_resource type="Texture2D" uid="uid://bxsm4aa8jb0aw" path="res://assets/ui/progress_bar_progress.png" id="4_4t7ks"]
+[ext_resource type="Texture2D" uid="uid://dwsvbcx331jdw" path="res://assets/explode.png" id="5_c75sw"]
+[ext_resource type="AudioStream" uid="uid://bn74fffihdprs" path="res://assets/sounds/explode1.wav" id="6_s7idi"]
+[ext_resource type="AudioStream" uid="uid://bcjt5naftqqpc" path="res://assets/sounds/shoot.wav" id="7_s7idi"]
+
+[sub_resource type="GDScript" id="GDScript_wxlur"]
+script/source = "extends PathFollow2D
+## signals
+signal shoot
+## enums
+## consts
+const BULLET = preload(\"uid://ba662py5jyiq6\")
+## exports
+@export var hp := 30.
+@export var speed := .1
+@export var distance_between_wags := 0.0175
+## public vars
+var target: Node2D
+var order_in_stock: int
+## private vars
+var _fire_cooldown = 0.0
+var _fire_cadence = 0.3
+var _hp_subtraction: float
+## onready vars
+@onready var turret := $StaticBody2D/Turret
+##### BUILT-IN OVERRIDE METHODS #####
+func _ready() -> void:
+	call_deferred(\"_get_head_wagon_speed\")
+	_hp_subtraction = 100/hp
+	connect(\"shoot\", Callable(self, \"_on_shoot\"))
+
+
+func _physics_process(delta: float) -> void:
+	if target == null: target = self
+	progress_ratio += speed * delta
+	$TextureProgressBar. value = hp * _hp_subtraction
+	_fire_cooldown -= delta
+	if Globals.train_move == 0:
+		var tween := create_tween()
+		tween.tween_property(self, \"speed\", 0., 1.2)
+	if Globals.train_move == -1:
+		var tween := create_tween()
+		tween.tween_property(self, \"speed\", -.1, 1.2)
+	if Globals.train_move == 1:
+		var tween := create_tween()
+		tween.tween_property(self, \"speed\", .1, 1.2)
+	_death_check()
+
+
+##### PUBLIC METHODS #####
+func launch(sticking_point:Path2D, last_wag_prog_rat: float) -> void:
+	sticking_point.add_child(self)
+	progress_ratio = last_wag_prog_rat - distance_between_wags
+
+
+func get_damage() -> void:
+	$AnimationPlayer.play(\"fade_in\")
+	hp -= 1
+	await get_tree().create_timer(.2).timeout
+	$AnimationPlayer.play(\"fade_out\")
+
+
+##### PRIVATE METHODS #####
+func _get_head_wagon_speed() -> void:
+	speed = Globals.baza.get_node(\"RollingStock/WagonHead\").speed
+
+
+func _on_shoot() -> void:
+	# Bullet instance
+	if _fire_cooldown <= 0:
+		_fire_cooldown = _fire_cadence
+		var bullet = BULLET.instantiate()
+		Globals.baza.call_deferred(\"add_child\", bullet)
+		bullet.global_position = turret.get_node(\"BulletSpawnPos\").global_position
+		bullet.target = target
+		if not $Shoot.playing:
+			$Shoot.play()
+
+
+func _on_detection_area_body_entered(body: Node2D) -> void:
+	if body.has_meta(\"EnemyType\") and body.get_meta(\"EnemyType\") == \"shahid\":
+		target = body
+		# Turning Turret
+		$StaticBody2D/Turret.look_at(target.global_position)
+		shoot.emit()
+
+
+func _death_check() -> void:
+	if hp <= 0:
+		for i in Globals.baza.get_node(\"RollingStock\").get_children():
+			if i.order_in_stock > self.order_in_stock:
+				i.queue_free()
+		if not $ExplodeSound.playing:
+			$ExplodeSound.play()
+		$AnimationPlayerBoom.play(\"boom\")
+		await $AnimationPlayerBoom.animation_finished
+		queue_free()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ant7"]
+size = Vector2(20.000008, 10.000004)
+
+[sub_resource type="GDScript" id="GDScript_0r30n"]
+script/source = "extends Sprite2D
+## enums
+## consts
+## exports
+## public vars
+var wagon: Node2D
+var target: Node2D
+## private vars
+## onready vars
+# \"obj_\" for node references;
+##### BUILT-IN OVERRIDE METHODS #####
+func _physics_process(_delta: float) -> void:
+	if is_instance_valid(wagon):
+		global_position = wagon.global_position
+	if is_instance_valid(target):
+		look_at(target.global_position)
+##### PUBLIC METHODS #####
+##### PRIVATE METHODS #####
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_58tpc"]
+radius = 110.0
+
+[sub_resource type="Animation" id="Animation_8sxm2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureProgressBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4t7ks"]
+resource_name = "fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureProgressBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_c75sw"]
+resource_name = "fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureProgressBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s7idi"]
+_data = {
+&"RESET": SubResource("Animation_8sxm2"),
+&"fade_in": SubResource("Animation_4t7ks"),
+&"fade_out": SubResource("Animation_c75sw")
+}
+
+[sub_resource type="Animation" id="Animation_pvltw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplodeVFX:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ExplodeVFX:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_g0pkx"]
+resource_name = "boom"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplodeVFX:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.16666669, 0.23333335, 0.33333337, 0.39999998),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 5, 4, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ExplodeVFX:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4vind"]
+_data = {
+&"RESET": SubResource("Animation_pvltw"),
+&"boom": SubResource("Animation_g0pkx")
+}
+
+[node name="TurretWagon" type="PathFollow2D" unique_id=1833754268]
+z_index = 9
+script = SubResource("GDScript_wxlur")
+distance_between_wags = 0.017
+metadata/WagonType = &"turret"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1196342067]
+collision_mask = 11
+metadata/WagonType = &"basic"
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=121417203]
+position = Vector2(0.5000005, 0)
+scale = Vector2(1.1500001, 1)
+texture = ExtResource("1_8sxm2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=914616695]
+position = Vector2(0, -2.3841858e-07)
+scale = Vector2(0.9999996, 0.9999996)
+shape = SubResource("RectangleShape2D_7ant7")
+
+[node name="Turret" type="Sprite2D" parent="StaticBody2D" unique_id=788840471]
+z_index = 10
+position = Vector2(3.6545098e-06, 0.0151696075)
+rotation = 1.5707964
+texture = ExtResource("3_4t7ks")
+offset = Vector2(8, 0)
+script = SubResource("GDScript_0r30n")
+
+[node name="BulletSpawnPos" type="Node2D" parent="StaticBody2D/Turret" unique_id=1619707435]
+position = Vector2(18.984837, 2.824665e-06)
+scale = Vector2(33.333332, 6.666666)
+
+[node name="DetectionArea" type="Area2D" parent="StaticBody2D" unique_id=1678619752]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/DetectionArea" unique_id=507686477]
+shape = SubResource("CircleShape2D_58tpc")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1607100341]
+modulate = Color(1, 1, 1, 0)
+offset_left = -12.0
+offset_top = -13.0
+offset_right = 28.0
+offset_bottom = 27.0
+texture_under = ExtResource("3_8sxm2")
+texture_progress = ExtResource("4_4t7ks")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=197054624]
+libraries/ = SubResource("AnimationLibrary_s7idi")
+
+[node name="ExplodeVFX" type="Sprite2D" parent="." unique_id=244884588]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_c75sw")
+hframes = 5
+vframes = 2
+
+[node name="ExplodeSound" type="AudioStreamPlayer" parent="." unique_id=391334274]
+stream = ExtResource("6_s7idi")
+
+[node name="AnimationPlayerBoom" type="AnimationPlayer" parent="." unique_id=1325179880]
+libraries/ = SubResource("AnimationLibrary_4vind")
+
+[node name="Shoot" type="AudioStreamPlayer" parent="." unique_id=296855640]
+stream = ExtResource("7_s7idi")
+
+[connection signal="body_entered" from="StaticBody2D/DetectionArea" to="." method="_on_detection_area_body_entered"]
