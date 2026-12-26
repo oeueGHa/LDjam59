@@ -34,6 +34,8 @@ Godot 4.6
 
 ### Запуск
 
+Игра доступна на itch.io: https://queeflex.itch.io/ultimate-war-of-kittens-against-boars-terrorists
+
 Локально: клонируйте репозиторий, откройте `project.godot` в Godot 4.6 и нажмите Play (главная сцена: `res://systems/menu/menu.tscn`).
 
 ### Структура проекта
@@ -85,6 +87,8 @@ Game made for Ludum Dare 59. Manage a train, hire workers and brawlers, gather r
 Godot 4.6
 
 ### Run
+
+Play online on itch.io: https://queeflex.itch.io/ultimate-war-of-kittens-against-boars-terrorists
 
 To run locally, clone the repo, open `project.godot` in Godot 4.6, and press Play (main scene: `res://systems/menu/menu.tscn`).
 
