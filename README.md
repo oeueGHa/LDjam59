@@ -4,6 +4,10 @@
 
 Игра на Godot 4.6, созданная для Ludum Dare 59. Управляйте поездом, нанимайте рабочих и бойцов, собирайте ресурсы и отбивайтесь от волн врагов.
 
+![Игровой процесс](screenshot1.png)
+![Игровой процесс](screenshot2.png)
+![Игровой процесс](screenshot3.png)
+
 ### Управление
 
 | Действие | Клавиши |
@@ -52,6 +56,10 @@ Godot 4.6
 ## LDjam59
 
 Game made for Ludum Dare 59. Manage a train, hire workers and brawlers, gather resources, and defend against waves of enemies.
+
+![Gameplay](screenshot1.png)
+![Gameplay](screenshot2.png)
+![Gameplay](screenshot3.png)
 
 ### Controls
 
